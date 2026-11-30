@@ -1,0 +1,340 @@
+[gd_scene format=3 uid="uid://c8pgu4dn2plx2"]
+
+[ext_resource type="FontFile" uid="uid://c3wboowdmxjqi" path="res://Assets/Shared/Fonts/EBGaramond-Medium.ttf" id="1_a6so3"]
+[ext_resource type="Script" uid="uid://ccx5ni04irqkl" path="res://Scripts/MainMenu/story_selection.gd" id="1_ufxav"]
+[ext_resource type="FontFile" uid="uid://dvd1ysm0fq7yg" path="res://Assets/Shared/Fonts/EBGaramond-Italic.ttf" id="2_ff4gm"]
+[ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="3_0qpsm"]
+[ext_resource type="Script" uid="uid://c3uicf0cpaxm4" path="res://Scripts/MainMenu/menu_button.gd" id="4_0sggf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82lt4"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.09411765, 0.105882354, 0.09803922, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23529412, 0.2627451, 0.23921569, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ff4gm"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.09803922, 0.11372549, 0.09803922, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25490198, 0.28627452, 0.25490198, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0qpsm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ufxav"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0sggf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0noqu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_adjtf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rpmyt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ytilf"]
+
+[node name="StorySelection" type="Control" unique_id=1493205962]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ufxav")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=889187833]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="ModalPanel" type="PanelContainer" parent="." unique_id=298293463]
+layout_mode = 1
+offset_left = 260.0
+offset_top = 190.0
+offset_right = 1660.0
+offset_bottom = 890.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_82lt4")
+
+[node name="MarginContainer" type="MarginContainer" parent="ModalPanel" unique_id=68010827]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="ModalPanel/MarginContainer" unique_id=1149054277]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Header" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content" unique_id=1690402123]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="ModeLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Header" unique_id=953089674]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("1_a6so3")
+theme_override_font_sizes/font_size = 46
+text = "Choose Your Story"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Header" unique_id=1165233053]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_ff4gm")
+theme_override_font_sizes/font_size = 24
+text = "Two journeys. Two paths toward hope."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StoryCards" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content" unique_id=1455434716]
+custom_minimum_size = Vector2(0, 440)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="FSCard" type="Control" parent="ModalPanel/MarginContainer/Content/StoryCards" unique_id=1240896214]
+custom_minimum_size = Vector2(560, 440)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Frame" type="PanelContainer" parent="ModalPanel/MarginContainer/Content/StoryCards/FSCard" unique_id=637484444]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ff4gm")
+
+[node name="MarginContainer" type="MarginContainer" parent="ModalPanel/MarginContainer/Content/StoryCards/FSCard/Frame" unique_id=917679061]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/StoryCards/FSCard/Frame/MarginContainer" unique_id=95580808]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Portrait" type="ColorRect" parent="ModalPanel/MarginContainer/Content/StoryCards/FSCard/Frame/MarginContainer/Content" unique_id=674113700]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.13725491, 0.15686275, 0.14901961, 1)
+
+[node name="PortraitLabel" type="Label" parent="ModalPanel/MarginContainer/Content/StoryCards/FSCard/Frame/MarginContainer/Content/Portrait" unique_id=720172554]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.46666667, 0.49411765, 0.4627451, 1)
+theme_override_fonts/font = ExtResource("1_a6so3")
+theme_override_font_sizes/font_size = 52
+text = "FS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StoryName" type="Label" parent="ModalPanel/MarginContainer/Content/StoryCards/FSCard/Frame/MarginContainer/Content" unique_id=1562119773]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("1_a6so3")
+theme_override_font_sizes/font_size = 34
+text = "Story 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StorySummary" type="Label" parent="ModalPanel/MarginContainer/Content/StoryCards/FSCard/Frame/MarginContainer/Content" unique_id=2037734874]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.63529414, 0.654902, 0.62352943, 1)
+theme_override_fonts/font = ExtResource("3_0qpsm")
+theme_override_font_sizes/font_size = 22
+text = "A journey through fear, isolation, and the courage to rise again."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="StatusLabel" type="Label" parent="ModalPanel/MarginContainer/Content/StoryCards/FSCard/Frame/MarginContainer/Content" unique_id=1519007026]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("3_0qpsm")
+theme_override_font_sizes/font_size = 22
+text = "Begin Journey"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hitbox" type="Button" parent="ModalPanel/MarginContainer/Content/StoryCards/FSCard" unique_id=774188379]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0qpsm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ufxav")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0sggf")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_0noqu")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_adjtf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rpmyt")
+flat = true
+
+[node name="JTCard" type="Control" parent="ModalPanel/MarginContainer/Content/StoryCards" unique_id=533456580]
+custom_minimum_size = Vector2(560, 440)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Frame" type="PanelContainer" parent="ModalPanel/MarginContainer/Content/StoryCards/JTCard" unique_id=1586807937]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ff4gm")
+
+[node name="MarginContainer" type="MarginContainer" parent="ModalPanel/MarginContainer/Content/StoryCards/JTCard/Frame" unique_id=113887720]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/StoryCards/JTCard/Frame/MarginContainer" unique_id=534171249]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Portrait" type="ColorRect" parent="ModalPanel/MarginContainer/Content/StoryCards/JTCard/Frame/MarginContainer/Content" unique_id=1737720266]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+color = Color(0.13725491, 0.15686275, 0.14901961, 1)
+
+[node name="PortraitLabel" type="Label" parent="ModalPanel/MarginContainer/Content/StoryCards/JTCard/Frame/MarginContainer/Content/Portrait" unique_id=757071864]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.46666667, 0.49411765, 0.4627451, 1)
+theme_override_fonts/font = ExtResource("1_a6so3")
+theme_override_font_sizes/font_size = 52
+text = "JT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StoryName" type="Label" parent="ModalPanel/MarginContainer/Content/StoryCards/JTCard/Frame/MarginContainer/Content" unique_id=1490826087]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("1_a6so3")
+theme_override_font_sizes/font_size = 34
+text = "Story 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StorySummary" type="Label" parent="ModalPanel/MarginContainer/Content/StoryCards/JTCard/Frame/MarginContainer/Content" unique_id=534926455]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.63529414, 0.654902, 0.62352943, 1)
+theme_override_fonts/font = ExtResource("3_0qpsm")
+theme_override_font_sizes/font_size = 22
+text = "A different journey, with its own challenges and path forward."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="StatusLabel" type="Label" parent="ModalPanel/MarginContainer/Content/StoryCards/JTCard/Frame/MarginContainer/Content" unique_id=67995842]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("3_0qpsm")
+theme_override_font_sizes/font_size = 22
+text = "Begin Journey"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hitbox" type="Button" parent="ModalPanel/MarginContainer/Content/StoryCards/JTCard" unique_id=1451992190]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0qpsm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ufxav")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0sggf")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_0noqu")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_adjtf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rpmyt")
+flat = true
+
+[node name="Footer" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content" unique_id=128639611]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="BackButton" type="Button" parent="ModalPanel/MarginContainer/Content/Footer" unique_id=514059329]
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_colors/font_focus_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("1_a6so3")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ytilf")
+text = "Back"
+flat = true
+script = ExtResource("4_0sggf")
