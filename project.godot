@@ -15,6 +15,17 @@ run/main_scene="uid://c7ug7n8r1drg1"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://lhtk8q5pqxe3"
+
+[autoload]
+
+SaveManager="*uid://u7nx21c7gpdr"
+SettingsManager="*uid://cvj1pcj052nur"
+FPSCounter="*uid://bt5bxquy7owo5"
+BrightnessController="*uid://b4t00hdolvi7n"
+
 [display]
 
 window/size/viewport_width=1920

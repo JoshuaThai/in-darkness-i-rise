@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b4t00hdolvi7n"]
+
+[ext_resource type="Script" uid="uid://b5hqe43qrnyde" path="res://Scripts/Shared/brightness_controller.gd" id="1_akcue"]
+[ext_resource type="Shader" uid="uid://1biabl4sky28" path="res://Scripts/Shared/Shaders/brightness.gdshader" id="1_khoea"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_akcue"]
+shader = ExtResource("1_khoea")
+shader_parameter/brightness = 1.0
+
+[node name="BrightnessController" type="CanvasLayer" unique_id=128970407]
+process_mode = 3
+layer = 90
+script = ExtResource("1_akcue")
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=352101739]
+copy_mode = 0
+
+[node name="BrightnessOverlay" type="ColorRect" parent="." unique_id=2067814171]
+visible = false
+material = SubResource("ShaderMaterial_akcue")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

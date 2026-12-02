@@ -1,0 +1,1251 @@
+[gd_scene format=3 uid="uid://dolweyfuhkj87"]
+
+[ext_resource type="Script" uid="uid://bjw3siq87wnql" path="res://Scripts/Shared/settings_menu.gd" id="1_3khii"]
+[ext_resource type="FontFile" uid="uid://c3wboowdmxjqi" path="res://Assets/Shared/Fonts/EBGaramond-Medium.ttf" id="1_df0hc"]
+[ext_resource type="FontFile" uid="uid://dvd1ysm0fq7yg" path="res://Assets/Shared/Fonts/EBGaramond-Italic.ttf" id="2_0kqi5"]
+[ext_resource type="Script" uid="uid://4tkts78pkwdl" path="res://Scripts/Shared/category_button.gd" id="3_e7kn3"]
+[ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="3_pivm6"]
+[ext_resource type="Texture2D" uid="uid://bnkb0vuqph0hh" path="res://Assets/Shared/UI/Sliders/slider_grabber.png" id="4_5wfd4"]
+[ext_resource type="Script" uid="uid://c3uicf0cpaxm4" path="res://Scripts/MainMenu/menu_button.gd" id="4_ld1gq"]
+[ext_resource type="Texture2D" uid="uid://cvsbwdqsagg0s" path="res://Assets/Shared/UI/Toggles/toggle_on.png" id="4_u4g3i"]
+[ext_resource type="Texture2D" uid="uid://dv3xjh2cwlhul" path="res://Assets/Shared/UI/Sliders/slider_grabber_highlight.png" id="5_e7kn3"]
+[ext_resource type="Texture2D" uid="uid://cdx430wnchtvj" path="res://Assets/Shared/UI/Toggles/toggle_off.png" id="5_lvlew"]
+[ext_resource type="Texture2D" uid="uid://be1drx75qneq6" path="res://Assets/Shared/UI/Sliders/slider_grabber_disabled.png" id="6_3khii"]
+[ext_resource type="Texture2D" uid="uid://dhuh7e4p1ogyc" path="res://Assets/Shared/UI/Toggles/toggle_on_disabled.png" id="6_88f86"]
+[ext_resource type="Texture2D" uid="uid://d2ij1k14rbrjs" path="res://Assets/Shared/UI/Toggles/toggle_off_disabled.png" id="7_5wfd4"]
+[ext_resource type="Script" uid="uid://bayjfgbromwk" path="res://Scripts/Shared/animated_toggle.gd" id="13_3a5ui"]
+[ext_resource type="PackedScene" uid="uid://c54shg18m030o" path="res://Scenes/Shared/confirmation_modal.tscn" id="15_kdg3g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlxjs"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.09411765, 0.105882354, 0.09803922, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23529412, 0.2627451, 0.23921569, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0kqi5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ld1gq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pivm6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jepvr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kdamu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_trh6e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pivm6"]
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1882353, 0.21176471, 0.1882353, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ld1gq"]
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+bg_color = Color(0.57254905, 0.6, 0.5686275, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jepvr"]
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+bg_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_88f86"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5wfd4"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e7kn3"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3khii"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3a5ui"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u4g3i"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdamu"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.13725491, 0.15686275, 0.14901961, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25490198, 0.28627452, 0.25490198, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u4g3i"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1882353, 0.21176471, 0.1882353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trh6e"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.16078432, 0.18431373, 0.16078432, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.57254905, 0.6, 0.5686275, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lvlew"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kdg3g"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hryso"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_da7nn"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k2jeg"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sak8l"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a7dom"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_02afd"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2vwpl"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[node name="SettingsMenu" type="Control" unique_id=1756846342]
+process_mode = 3
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3khii")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=812363369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="ModalPanel" type="PanelContainer" parent="." unique_id=1639432728]
+layout_mode = 1
+offset_left = 260.0
+offset_top = 140.0
+offset_right = 1660.0
+offset_bottom = 940.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jlxjs")
+
+[node name="MarginContainer" type="MarginContainer" parent="ModalPanel" unique_id=440118727]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="Content" type="VBoxContainer" parent="ModalPanel/MarginContainer" unique_id=835693227]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content" unique_id=1485251105]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Header" unique_id=948333247]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("1_df0hc")
+theme_override_font_sizes/font_size = 46
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Header" unique_id=659113457]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_0kqi5")
+theme_override_font_sizes/font_size = 24
+text = "Make the journey your own."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CategoryButtons" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content" unique_id=580078752]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="AudioButton" type="Button" parent="ModalPanel/MarginContainer/Content/CategoryButtons" unique_id=1554325261]
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_colors/font_focus_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_pressed_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("1_df0hc")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0kqi5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ld1gq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pivm6")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_jepvr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_kdamu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_trh6e")
+toggle_mode = true
+button_pressed = true
+text = "Audio"
+flat = true
+script = ExtResource("3_e7kn3")
+
+[node name="DisplayButton" type="Button" parent="ModalPanel/MarginContainer/Content/CategoryButtons" unique_id=896579484]
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_colors/font_focus_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_pressed_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("1_df0hc")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0kqi5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ld1gq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pivm6")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_jepvr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_kdamu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_trh6e")
+toggle_mode = true
+text = "Display"
+flat = true
+script = ExtResource("3_e7kn3")
+
+[node name="AccessibilityButton" type="Button" parent="ModalPanel/MarginContainer/Content/CategoryButtons" unique_id=1569843581]
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_colors/font_focus_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_pressed_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("1_df0hc")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0kqi5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ld1gq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pivm6")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_jepvr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_kdamu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_trh6e")
+toggle_mode = true
+text = "Accessibility"
+flat = true
+script = ExtResource("3_e7kn3")
+
+[node name="ControlsButton" type="Button" parent="ModalPanel/MarginContainer/Content/CategoryButtons" unique_id=1336270668]
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_colors/font_focus_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_pressed_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("1_df0hc")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0kqi5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ld1gq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_pivm6")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_jepvr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_kdamu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_trh6e")
+toggle_mode = true
+text = "Controls"
+flat = true
+script = ExtResource("3_e7kn3")
+
+[node name="TopDivider" type="ColorRect" parent="ModalPanel/MarginContainer/Content" unique_id=646816202]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.23529412, 0.2627451, 0.23921569, 1)
+
+[node name="Pages" type="Control" parent="ModalPanel/MarginContainer/Content" unique_id=1831386807]
+custom_minimum_size = Vector2(0, 380)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="AudioPage" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages" unique_id=88270240]
+visible = false
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="MasterVolumeRow" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage" unique_id=1950948626]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="NameLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/MasterVolumeRow" unique_id=459352783]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+text = "Master Volume"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/MasterVolumeRow" unique_id=735667122]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = ExtResource("4_5wfd4")
+theme_override_icons/grabber_highlight = ExtResource("5_e7kn3")
+theme_override_icons/grabber_disabled = ExtResource("6_3khii")
+theme_override_styles/slider = SubResource("StyleBoxFlat_pivm6")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ld1gq")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_jepvr")
+value = 100.0
+scrollable = false
+
+[node name="ValueLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/MasterVolumeRow" unique_id=1526803792]
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MusicVolumeRow" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage" unique_id=626445020]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="NameLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/MusicVolumeRow" unique_id=1793530160]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+text = "Music Volume"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/MusicVolumeRow" unique_id=2135051836]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = ExtResource("4_5wfd4")
+theme_override_icons/grabber_highlight = ExtResource("5_e7kn3")
+theme_override_icons/grabber_disabled = ExtResource("6_3khii")
+theme_override_styles/slider = SubResource("StyleBoxFlat_pivm6")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ld1gq")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_jepvr")
+value = 70.0
+scrollable = false
+
+[node name="ValueLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/MusicVolumeRow" unique_id=677105823]
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "70%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SoundEffectsRow" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage" unique_id=152903925]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="NameLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/SoundEffectsRow" unique_id=688834245]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+text = "Sound Effects"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/SoundEffectsRow" unique_id=683748201]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = ExtResource("4_5wfd4")
+theme_override_icons/grabber_highlight = ExtResource("5_e7kn3")
+theme_override_icons/grabber_disabled = ExtResource("6_3khii")
+theme_override_styles/slider = SubResource("StyleBoxFlat_pivm6")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ld1gq")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_jepvr")
+value = 85.0
+scrollable = false
+
+[node name="ValueLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/SoundEffectsRow" unique_id=1956030400]
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "85%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="AmbienceRow" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage" unique_id=213021912]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="NameLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/AmbienceRow" unique_id=360226394]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+text = "Ambience"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/AmbienceRow" unique_id=757026307]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = ExtResource("4_5wfd4")
+theme_override_icons/grabber_highlight = ExtResource("5_e7kn3")
+theme_override_icons/grabber_disabled = ExtResource("6_3khii")
+theme_override_styles/slider = SubResource("StyleBoxFlat_pivm6")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ld1gq")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_jepvr")
+value = 80.0
+scrollable = false
+
+[node name="ValueLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/AudioPage/AmbienceRow" unique_id=453082108]
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "80%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DisplayPage" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages" unique_id=2011967405]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="FullscreenToggle" type="CheckButton" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage" unique_id=977877975]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_focus_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_pressed_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_88f86")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5wfd4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_e7kn3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3khii")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3a5ui")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u4g3i")
+theme_override_colors/button_checked_color = Color(1, 1, 1, 1)
+theme_override_colors/button_unchecked_color = Color(1, 1, 1, 1)
+theme_override_icons/checked = ExtResource("4_u4g3i")
+theme_override_icons/unchecked = ExtResource("5_lvlew")
+theme_override_icons/checked_disabled = ExtResource("6_88f86")
+theme_override_icons/unchecked_disabled = ExtResource("7_5wfd4")
+text = "Fullscreen"
+flat = true
+script = ExtResource("13_3a5ui")
+
+[node name="WindowModeRow" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage" unique_id=1615488782]
+visible = false
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="NameLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/WindowModeRow" unique_id=1331433476]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+text = "Window Mode"
+vertical_alignment = 1
+
+[node name="ModeOption" type="OptionButton" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/WindowModeRow" unique_id=1087178694]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+size_flags_horizontal = 10
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_kdamu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u4g3i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_trh6e")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_lvlew")
+item_count = 3
+popup/item_0/text = "Windowed"
+popup/item_0/id = 0
+popup/item_1/text = "Fullscreen"
+popup/item_1/id = 1
+popup/item_2/text = "Borderless"
+popup/item_2/id = 2
+
+[node name="ResolutionRow" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage" unique_id=2031832556]
+visible = false
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="NameLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/ResolutionRow" unique_id=1070656608]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+text = "Resolution"
+vertical_alignment = 1
+
+[node name="ResolutionOption" type="OptionButton" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/ResolutionRow" unique_id=1726755715]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+size_flags_horizontal = 10
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_kdamu")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u4g3i")
+theme_override_styles/hover = SubResource("StyleBoxFlat_trh6e")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_lvlew")
+item_count = 4
+popup/item_0/text = "1280 x 720"
+popup/item_0/id = 0
+popup/item_1/text = "1600 x 900"
+popup/item_1/id = 1
+popup/item_2/text = "1920 x 1080"
+popup/item_2/id = 2
+popup/item_3/text = "2560 x 1440"
+popup/item_3/id = 3
+
+[node name="BrightnessGroup" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage" unique_id=999385667]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="BrightnessRow" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup" unique_id=1163906206]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="NameLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup/BrightnessRow" unique_id=657126418]
+custom_minimum_size = Vector2(320, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+text = "Brightness"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup/BrightnessRow" unique_id=58691594]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_icons/grabber = ExtResource("4_5wfd4")
+theme_override_icons/grabber_highlight = ExtResource("5_e7kn3")
+theme_override_icons/grabber_disabled = ExtResource("6_3khii")
+theme_override_styles/slider = SubResource("StyleBoxFlat_pivm6")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ld1gq")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_jepvr")
+min_value = 75.0
+max_value = 150.0
+step = 5.0
+value = 100.0
+scrollable = false
+
+[node name="ValueLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup/BrightnessRow" unique_id=500008927]
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BrightnessDescription" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup" unique_id=1517503773]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_0kqi5")
+theme_override_font_sizes/font_size = 22
+text = "Adjust the visibility of darker environments."
+vertical_alignment = 1
+
+[node name="CalibrationGroup" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup" unique_id=1678722914]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="CalibrationPreview" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup/CalibrationGroup" unique_id=1985549689]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Shade01" type="ColorRect" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup/CalibrationGroup/CalibrationPreview" unique_id=1561067795]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Shade02" type="ColorRect" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup/CalibrationGroup/CalibrationPreview" unique_id=1877528009]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(0.0627451, 0.07058824, 0.07058824, 1)
+
+[node name="Shade03" type="ColorRect" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup/CalibrationGroup/CalibrationPreview" unique_id=983980701]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(0.1254902, 0.14117648, 0.1254902, 1)
+
+[node name="Shade04" type="ColorRect" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup/CalibrationGroup/CalibrationPreview" unique_id=180470676]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(0.20784314, 0.23137255, 0.20784314, 1)
+
+[node name="Shade05" type="ColorRect" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup/CalibrationGroup/CalibrationPreview" unique_id=386222038]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+color = Color(0.3137255, 0.34117648, 0.3137255, 1)
+
+[node name="CalibrationHint" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage/BrightnessGroup/CalibrationGroup" unique_id=1254151754]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_0kqi5")
+theme_override_font_sizes/font_size = 22
+text = "Adjust until the second darkest square is distinguishable from the first."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ShowFPSToggle" type="CheckButton" parent="ModalPanel/MarginContainer/Content/Pages/DisplayPage" unique_id=1391265385]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_focus_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_pressed_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_88f86")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5wfd4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_e7kn3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3khii")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3a5ui")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u4g3i")
+theme_override_colors/button_checked_color = Color(1, 1, 1, 1)
+theme_override_colors/button_unchecked_color = Color(1, 1, 1, 1)
+theme_override_icons/checked = ExtResource("4_u4g3i")
+theme_override_icons/unchecked = ExtResource("5_lvlew")
+theme_override_icons/checked_disabled = ExtResource("6_88f86")
+theme_override_icons/unchecked_disabled = ExtResource("7_5wfd4")
+text = "Show FPS"
+flat = true
+script = ExtResource("13_3a5ui")
+
+[node name="AccessibilityPage" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages" unique_id=674982312]
+visible = false
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="ScreenShakeGroup" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/AccessibilityPage" unique_id=302316294]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Toggle" type="CheckButton" parent="ModalPanel/MarginContainer/Content/Pages/AccessibilityPage/ScreenShakeGroup" unique_id=570010440]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_focus_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_pressed_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_88f86")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5wfd4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_e7kn3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3khii")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3a5ui")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u4g3i")
+theme_override_colors/button_checked_color = Color(1, 1, 1, 1)
+theme_override_colors/button_unchecked_color = Color(1, 1, 1, 1)
+theme_override_icons/checked = ExtResource("4_u4g3i")
+theme_override_icons/unchecked = ExtResource("5_lvlew")
+theme_override_icons/checked_disabled = ExtResource("6_88f86")
+theme_override_icons/unchecked_disabled = ExtResource("7_5wfd4")
+button_pressed = true
+text = "Screen Shake"
+flat = true
+script = ExtResource("13_3a5ui")
+
+[node name="Description" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/AccessibilityPage/ScreenShakeGroup" unique_id=913233640]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_0kqi5")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kdg3g")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hryso")
+text = "Enable camera movement during certain encounters."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ReduceFlashingGroup" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/AccessibilityPage" unique_id=2021424705]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Toggle" type="CheckButton" parent="ModalPanel/MarginContainer/Content/Pages/AccessibilityPage/ReduceFlashingGroup" unique_id=1419841293]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_focus_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_pressed_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_88f86")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5wfd4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_e7kn3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3khii")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3a5ui")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u4g3i")
+theme_override_colors/button_checked_color = Color(1, 1, 1, 1)
+theme_override_colors/button_unchecked_color = Color(1, 1, 1, 1)
+theme_override_icons/checked = ExtResource("4_u4g3i")
+theme_override_icons/unchecked = ExtResource("5_lvlew")
+theme_override_icons/checked_disabled = ExtResource("6_88f86")
+theme_override_icons/unchecked_disabled = ExtResource("7_5wfd4")
+text = "Reduce Flashing Effects"
+flat = true
+script = ExtResource("13_3a5ui")
+
+[node name="Description" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/AccessibilityPage/ReduceFlashingGroup" unique_id=639551196]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_0kqi5")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kdg3g")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hryso")
+text = "Reduce sudden changes in screen brightness."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SubtitlesGroup" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages/AccessibilityPage" unique_id=1295731551]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Toggle" type="CheckButton" parent="ModalPanel/MarginContainer/Content/Pages/AccessibilityPage/SubtitlesGroup" unique_id=119689771]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_focus_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_pressed_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_88f86")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5wfd4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_e7kn3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_3khii")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3a5ui")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u4g3i")
+theme_override_colors/button_checked_color = Color(1, 1, 1, 1)
+theme_override_colors/button_unchecked_color = Color(1, 1, 1, 1)
+theme_override_icons/checked = ExtResource("4_u4g3i")
+theme_override_icons/unchecked = ExtResource("5_lvlew")
+theme_override_icons/checked_disabled = ExtResource("6_88f86")
+theme_override_icons/unchecked_disabled = ExtResource("7_5wfd4")
+button_pressed = true
+text = "Subtitles"
+flat = true
+script = ExtResource("13_3a5ui")
+
+[node name="Description" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/AccessibilityPage/SubtitlesGroup" unique_id=1858908241]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_0kqi5")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kdg3g")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hryso")
+text = "Display spoken dialogue as text."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ControlsPage" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/Pages" unique_id=1507494837]
+visible = false
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="ControlsGrid" type="GridContainer" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage" unique_id=1292018210]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="ActionHeader" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=804864712]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("1_df0hc")
+theme_override_font_sizes/font_size = 28
+text = "Action"
+vertical_alignment = 1
+
+[node name="KeyboardHeader" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=1567010194]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("1_df0hc")
+theme_override_font_sizes/font_size = 28
+text = "Keyboard"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControllerHeader" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=1300417120]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("1_df0hc")
+theme_override_font_sizes/font_size = 28
+text = "Controller"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoveLeftLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=1067859845]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "Move Left"
+vertical_alignment = 1
+
+[node name="MoveLeftKeyboard" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=630787003]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoveLeftController" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=1208491290]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "D-pad Left"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoveRightLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=405115436]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "Move Right"
+vertical_alignment = 1
+
+[node name="MoveRightKeyboard" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=206429682]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoveRightController" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=1444346378]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "D-pad Right"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JumpLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=1996950231]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "Jump"
+vertical_alignment = 1
+
+[node name="JumpKeyboard" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=1392902381]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "Space"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JumpController" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=532235725]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "A / Cross"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InteractLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=143884470]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "Interact"
+vertical_alignment = 1
+
+[node name="InteractKeyboard" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=282951891]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InteractController" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=1630442574]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "TBD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=2002935705]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "Pause"
+vertical_alignment = 1
+
+[node name="PauseKeyboard" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=498113547]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "ESC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseController" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage/ControlsGrid" unique_id=826049983]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_fonts/font = ExtResource("3_pivm6")
+theme_override_font_sizes/font_size = 28
+text = "Start / Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NoteLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Pages/ControlsPage" unique_id=2029657866]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.46666667, 0.49411765, 0.4627451, 1)
+theme_override_fonts/font = ExtResource("2_0kqi5")
+theme_override_font_sizes/font_size = 22
+text = "Gameplay controls are subject to change."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BottomDivider" type="ColorRect" parent="ModalPanel/MarginContainer/Content" unique_id=1250981618]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.23529412, 0.2627451, 0.23921569, 1)
+
+[node name="Footer" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content" unique_id=637836309]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="RestoreDefaultsButton" type="Button" parent="ModalPanel/MarginContainer/Content/Footer" unique_id=1821141979]
+custom_minimum_size = Vector2(360, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_colors/font_focus_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("1_df0hc")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxEmpty_da7nn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_k2jeg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_sak8l")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_a7dom")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_02afd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2vwpl")
+text = "Restore Defaults"
+flat = true
+script = ExtResource("4_ld1gq")
+
+[node name="DoneButton" type="Button" parent="ModalPanel/MarginContainer/Content/Footer" unique_id=1367619837]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_colors/font_focus_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("1_df0hc")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxEmpty_da7nn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_k2jeg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_sak8l")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_a7dom")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_02afd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2vwpl")
+text = "Done"
+flat = true
+script = ExtResource("4_ld1gq")
+
+[node name="ConfirmationModal" parent="." unique_id=543562288 instance=ExtResource("15_kdg3g")]
+layout_mode = 1

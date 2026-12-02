@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://dvd1ysm0fq7yg" path="res://Assets/Shared/Fonts/EBGaramond-Italic.ttf" id="2_ff4gm"]
 [ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="3_0qpsm"]
 [ext_resource type="Script" uid="uid://c3uicf0cpaxm4" path="res://Scripts/MainMenu/menu_button.gd" id="4_0sggf"]
+[ext_resource type="PackedScene" uid="uid://c54shg18m030o" path="res://Scenes/Shared/confirmation_modal.tscn" id="6_0noqu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82lt4"]
 content_margin_left = 0.0
@@ -338,3 +339,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_ytilf")
 text = "Back"
 flat = true
 script = ExtResource("4_0sggf")
+
+[node name="ConfirmationModal" parent="." unique_id=543562288 instance=ExtResource("6_0noqu")]
+visible = false
+layout_mode = 1

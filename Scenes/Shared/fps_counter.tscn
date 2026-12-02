@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bt5bxquy7owo5"]
+
+[ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="1_c5g1q"]
+[ext_resource type="Script" uid="uid://dbpmxk1yj8y40" path="res://Scripts/Shared/fps_counter.gd" id="1_r2hcm"]
+
+[node name="FPSCounter" type="CanvasLayer" unique_id=504250844]
+process_mode = 3
+layer = 100
+script = ExtResource("1_r2hcm")
+
+[node name="FPSLabel" type="Label" parent="." unique_id=1901424557]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -224.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 64.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_colors/font_shadow_color = Color(0.0627451, 0.07058824, 0.07058824, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 2
+theme_override_fonts/font = ExtResource("1_c5g1q")
+theme_override_font_sizes/font_size = 26
+text = "FPS: 60"
+horizontal_alignment = 2
+vertical_alignment = 1

@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://c54shg18m030o"]
+
+[ext_resource type="Script" uid="uid://l6tj150j8sm4" path="res://Scripts/Shared/confirmation_modal.gd" id="1_uwjs7"]
+[ext_resource type="FontFile" uid="uid://c3wboowdmxjqi" path="res://Assets/Shared/Fonts/EBGaramond-Medium.ttf" id="1_xiomh"]
+[ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="2_aq0vk"]
+[ext_resource type="FontFile" uid="uid://dvd1ysm0fq7yg" path="res://Assets/Shared/Fonts/EBGaramond-Italic.ttf" id="3_b45sp"]
+[ext_resource type="Script" uid="uid://c3uicf0cpaxm4" path="res://Scripts/MainMenu/menu_button.gd" id="4_vqcif"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yp357"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.09411765, 0.105882354, 0.09803922, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.46666667, 0.49411765, 0.4627451, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vqcif"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b45sp"]
+
+[node name="ConfirmationModal" type="Control" unique_id=543562288]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uwjs7")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=865062612]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="ModalPanel" type="PanelContainer" parent="." unique_id=1977068338]
+layout_mode = 1
+offset_left = 560.0
+offset_top = 370.0
+offset_right = 1360.0
+offset_bottom = 710.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_yp357")
+
+[node name="MarginContainer" type="MarginContainer" parent="ModalPanel" unique_id=1899076586]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="ModalPanel/MarginContainer" unique_id=72394581]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="ModalPanel/MarginContainer/Content" unique_id=759953142]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("1_xiomh")
+theme_override_font_sizes/font_size = 46
+text = "Start Over?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="ModalPanel/MarginContainer/Content" unique_id=1148297009]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.63529414, 0.654902, 0.62352943, 1)
+theme_override_fonts/font = ExtResource("2_aq0vk")
+theme_override_font_sizes/font_size = 24
+text = "You already have saved progress in Story 1. Starting a new journey will replace your existing save."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="NoteLabel" type="Label" parent="ModalPanel/MarginContainer/Content" unique_id=1168083845]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("3_b45sp")
+theme_override_font_sizes/font_size = 22
+text = "Your progress in the other story will not be affected."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ActionButtons" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content" unique_id=1925420219]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="CancelButton" type="Button" parent="ModalPanel/MarginContainer/Content/ActionButtons" unique_id=1426566389]
+custom_minimum_size = Vector2(280, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_colors/font_focus_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("1_xiomh")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/focus = SubResource("StyleBoxEmpty_vqcif")
+text = "Cancel"
+flat = true
+script = ExtResource("4_vqcif")
+
+[node name="ConfirmButton" type="Button" parent="ModalPanel/MarginContainer/Content/ActionButtons" unique_id=746799006]
+custom_minimum_size = Vector2(280, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_colors/font_focus_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("1_xiomh")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b45sp")
+text = "Start Over"
+flat = true
+script = ExtResource("4_vqcif")

@@ -15,6 +15,9 @@ extends Control
 
 @onready var title_group: Control = $TitleGroup
 @onready var story_selection: StorySelection = $StorySelection
+
+@onready var settings_menu: SettingsMenu = $SettingsMenu
+
 #endregion
 
 
@@ -24,6 +27,8 @@ var intro_playing: bool = true
 var story_return_button: Button
 var story_return_focus_visible: bool = false
 
+var settings_return_focus_visible: bool = false
+
 #region Initialization
 
 func _ready() -> void:
@@ -32,12 +37,13 @@ func _ready() -> void:
 	# Browser games don't need an Exit button.
 	exit_button.visible = not OS.has_feature("web")
 	
-	# Continue stays unavailable until we have a save system.
-	continue_button.disabled = true
+	SaveManager.save_changed.connect(_on_save_changed)
+	refresh_continue_button()
 	
 	intro_player.animation_finished.connect(_on_intro_finished)
 	story_selection.story_selected.connect(_on_story_selected)
 	story_selection.closed.connect(_on_story_selection_closed)
+	settings_menu.closed.connect(_on_settings_menu_closed)
 	play_intro()
 
 
@@ -121,6 +127,7 @@ func set_menu_interactive(enabled: bool) -> void:
 
 #region Story Selection
 
+
 func open_story_selection(selection_mode: StringName, source_button: Button) -> void:
 	if story_selection.visible:
 		return
@@ -130,19 +137,18 @@ func open_story_selection(selection_mode: StringName, source_button: Button) -> 
 	
 	set_menu_interactive(false)
 	
-	# Temporary until the save system is ready.
-	var save_states: Dictionary = {
-		"fs": false,
-		"jt": false
-	}
+	var save_states: Dictionary = SaveManager.get_save_states()
+	
+	# New Game also needs to account for saves that can't be loaded.
+	if selection_mode == StorySelection.MODE_NEW_GAME:
+		save_states = {
+			"fs": SaveManager.save_exists(&"fs"),
+			"jt": SaveManager.save_exists(&"jt")
+		}
 	
 	fade_main_menu(0.0)
 	
-	story_selection.open_selection(
-		selection_mode,
-		save_states,
-		story_return_focus_visible
-	)
+	story_selection.open_selection(selection_mode, save_states, story_return_focus_visible)
 
 
 func fade_main_menu(target_alpha: float) -> Tween:
@@ -174,9 +180,56 @@ func _on_story_selection_closed() -> void:
 		)
 
 
-func _on_story_selected(story_id: StringName, selection_mode: StringName) -> void:
-	print("Story selected: ", story_id)
-	print("Selection mode: ", selection_mode)
+func _on_story_selected(story_id: StringName, selection_mode: StringName, overwrite: bool) -> void:
+	if selection_mode == StorySelection.MODE_NEW_GAME:
+		start_new_story(story_id, overwrite)
+	elif selection_mode == StorySelection.MODE_CONTINUE:
+		continue_story(story_id)
+
+
+#endregion
+
+
+#region Save Management
+
+
+func refresh_continue_button() -> void:
+	continue_button.disabled = not SaveManager.has_any_save()
+
+
+func _on_save_changed(_story_id: StringName) -> void:
+	refresh_continue_button()
+
+
+func start_new_story(story_id: StringName, overwrite: bool = false) -> void:
+	var error: Error = SaveManager.create_save(story_id, {}, overwrite)
+	
+	if error != OK:
+		story_selection.show_save_error(story_id, "Unable to create save.")
+		push_error("Could not create save for %s: %s" % [story_id, error_string(error)])
+		return
+	
+	print("Starting new story: ", story_id)
+	
+	story_selection.close_selection()
+	
+	# Load the selected story once its opening scene is ready.
+
+
+func continue_story(story_id: StringName) -> void:
+	var save_data: Dictionary = SaveManager.load_save(story_id)
+	
+	if save_data.is_empty():
+		story_selection.show_save_error(story_id, "Unable to load save.")
+		refresh_continue_button()
+		return
+	
+	print("Continuing story: ", story_id)
+	print("Saved progress: ", save_data["progress"])
+	
+	story_selection.close_selection()
+	
+	# Resume from the saved checkpoint once gameplay is implemented.
 
 #endregion
 
@@ -198,7 +251,15 @@ func _on_continue_pressed() -> void:
 
 
 func _on_settings_pressed() -> void:
-	print("Settings selected")
+	if intro_playing or settings_menu.visible or story_selection.visible:
+		return
+	
+	settings_return_focus_visible = settings_button.has_focus(true)
+	
+	set_menu_interactive(false)
+	fade_main_menu(0.0)
+	
+	settings_menu.open_settings(settings_return_focus_visible)
 
 
 func _on_credits_pressed() -> void:
@@ -207,5 +268,17 @@ func _on_credits_pressed() -> void:
 
 func _on_exit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_settings_menu_closed() -> void:
+	var tween: Tween = fade_main_menu(1.0)
+	
+	await tween.finished
+	
+	set_menu_interactive(true)
+	
+	settings_button.grab_focus(not settings_return_focus_visible)
+	settings_return_focus_visible = false
+
 
 #endregion

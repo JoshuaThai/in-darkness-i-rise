@@ -1,7 +1,7 @@
 extends Control
 class_name StorySelection
 
-signal story_selected(story_id: StringName, selection_mode: StringName)
+signal story_selected(story_id: StringName, selection_mode: StringName, overwrite: bool)
 signal closed
 
 
@@ -32,6 +32,7 @@ const DISABLED_BORDER: Color = Color("#303530")
 @onready var jt_hitbox: Button = jt_card.get_node("Hitbox")
 
 @onready var back_button: Button = content.get_node("Footer/BackButton")
+@onready var confirmation_modal: ConfirmationModal = $ConfirmationModal
 
 #endregion
 
@@ -43,6 +44,9 @@ const DISABLED_BORDER: Color = Color("#303530")
 
 var current_mode: StringName = MODE_NEW_GAME
 var is_transitioning: bool = false
+
+var pending_story_id: StringName = &""
+var pending_focus_visible: bool = false
 
 #endregion
 
@@ -58,6 +62,9 @@ func _ready() -> void:
 	fs_hitbox.pressed.connect(_on_fs_pressed)
 	jt_hitbox.pressed.connect(_on_jt_pressed)
 	back_button.pressed.connect(close_selection)
+	
+	confirmation_modal.confirmed.connect(_on_overwrite_confirmed)
+	confirmation_modal.cancelled.connect(_on_overwrite_cancelled)
 
 
 func prepare_card(card: Control) -> void:
@@ -142,12 +149,13 @@ func set_controls_interactive(enabled: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or is_transitioning:
+	if not visible or is_transitioning or confirmation_modal.visible:
 		return
 	
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		close_selection()
+
 
 #endregion
 
@@ -196,6 +204,14 @@ func update_card_state(card: Control, has_save: bool) -> void:
 		DISABLED_BORDER if hitbox.disabled else NORMAL_BORDER
 	)
 
+
+func show_save_error(story_id: StringName, message: String) -> void:
+	var card: Control = fs_card if story_id == &"fs" else jt_card
+	var status_label: Label = card.get_node("Frame/MarginContainer/Content/StatusLabel")
+	
+	status_label.text = message
+
+
 #endregion
 
 
@@ -219,7 +235,7 @@ func animate_card(card: Control, delta: float) -> void:
 	
 	if hitbox.disabled:
 		target_color = DISABLED_BORDER
-	elif not is_transitioning:
+	elif not is_transitioning and not confirmation_modal.visible:
 		if hitbox.is_pressed():
 			target_color = PRESSED_BORDER
 		elif hitbox.is_hovered() or hitbox.has_focus(true):
@@ -234,6 +250,53 @@ func animate_card(card: Control, delta: float) -> void:
 #endregion
 
 
+#region Overwrite Confirmation
+
+func request_overwrite(story_id: StringName) -> void:
+	pending_story_id = story_id
+	
+	var card: Control = fs_card if story_id == &"fs" else jt_card
+	var hitbox: Button = card.get_node("Hitbox")
+	var story_name: Label = card.get_node("Frame/MarginContainer/Content/StoryName")
+	
+	pending_focus_visible = hitbox.has_focus(true)
+	
+	set_controls_interactive(false)
+	
+	var message: String = "You already have a save in %s.\nStarting a new journey will replace your existing save." % story_name.text
+	var note: String = "Your progress in the other story will not be affected."
+	
+	confirmation_modal.open_confirmation("Start Over?", message, note, "Start Over", pending_focus_visible)
+
+
+func restore_story_controls() -> void:
+	set_controls_interactive(true)
+	
+	var hitbox: Button = fs_hitbox if pending_story_id == &"fs" else jt_hitbox
+	
+	if not hitbox.disabled:
+		hitbox.grab_focus(not pending_focus_visible)
+	else:
+		back_button.grab_focus(not pending_focus_visible)
+	
+	pending_story_id = &""
+	pending_focus_visible = false
+
+
+func _on_overwrite_confirmed() -> void:
+	var selected_story: StringName = pending_story_id
+	
+	restore_story_controls()
+	
+	story_selected.emit(selected_story, current_mode, true)
+
+
+func _on_overwrite_cancelled() -> void:
+	restore_story_controls()
+
+#endregion
+
+
 #region Button Events
 
 func _on_fs_pressed() -> void:
@@ -244,11 +307,16 @@ func _on_jt_pressed() -> void:
 	select_story(&"jt")
 
 
+
 func select_story(story_id: StringName) -> void:
-	if is_transitioning:
+	if is_transitioning or confirmation_modal.visible:
 		return
 	
-	story_selected.emit(story_id, current_mode)
-	close_selection()
+	if current_mode == MODE_NEW_GAME and SaveManager.save_exists(story_id):
+		request_overwrite(story_id)
+		return
+	
+	story_selected.emit(story_id, current_mode, false)
+
 
 #endregion
