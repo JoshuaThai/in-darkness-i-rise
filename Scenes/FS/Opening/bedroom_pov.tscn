@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://bun6oxorolysm"]
+
+[ext_resource type="Texture2D" uid="uid://bavmodp5muyh0" path="res://Assets/FS/Environments/Bedroom/bedroom_background.png" id="1_x5aus"]
+[ext_resource type="Texture2D" uid="uid://dxkalchfoyu8l" path="res://Assets/FS/Environments/Bedroom/bedroom_door_frame.png" id="2_jd5ph"]
+[ext_resource type="Texture2D" uid="uid://cw0rik7o0wbip" path="res://Assets/FS/Environments/Bedroom/bedroom_door.png" id="3_y1g3b"]
+[ext_resource type="Texture2D" uid="uid://dyo61erd17kti" path="res://Assets/FS/Environments/Bedroom/bedroom_window_glass.png" id="4_v1io0"]
+[ext_resource type="Texture2D" uid="uid://dpps830vidwfb" path="res://Assets/FS/Environments/Bedroom/bedroom_window_frame.png" id="5_3sfk7"]
+[ext_resource type="Script" uid="uid://6e7dfu3rik7q" path="res://Scripts/FS/Opening/window_rain.gd" id="5_ren3m"]
+[ext_resource type="Texture2D" uid="uid://potsepx2eqf" path="res://Assets/FS/Environments/Bedroom/bedroom_bedding.png" id="6_252wy"]
+[ext_resource type="Texture2D" uid="uid://dhjqmihy65kaj" path="res://Assets/FS/Environments/Bedroom/bedroom_vignette.png" id="7_w3mdx"]
+[ext_resource type="AudioStream" uid="uid://6r2dqnnhh5jb" path="res://Assets/FS/Audio/Ambience/rain_indoor.ogg" id="9_kiwfa"]
+[ext_resource type="Shader" uid="uid://c8vsmd5e82aau" path="res://Scripts/FS/Opening/Shaders/eyelids.gdshader" id="9_lboxf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t8nk8"]
+shader = ExtResource("9_lboxf")
+shader_parameter/closure = 0.0
+shader_parameter/curvature = 0.22
+shader_parameter/edge_softness = 0.012
+
+[sub_resource type="Animation" id="Animation_lboxf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bedding:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kiwfa"]
+resource_name = "breathing_idle"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Bedding:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1.02), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lboxf"]
+_data = {
+&"RESET": SubResource("Animation_lboxf"),
+&"breathing_idle": SubResource("Animation_kiwfa")
+}
+
+[sub_resource type="Animation" id="Animation_ob0ad"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Eyelids:material:shader_parameter/closure")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_t8nk8"]
+resource_name = "fall_asleep"
+length = 18.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Eyelids:material:shader_parameter/closure")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.008333206, 2.8083332, 3.0083332, 3.3083332, 6.008333, 6.608333, 6.9083333, 7.7, 10.008333, 11.408333, 12.208333, 13.008333, 16.008333, 18.008333),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2),
+"update": 0,
+"values": [0.0, 0.0, 0.950000045125, 0.0, 0.0, 0.800000038, 0.800000038, 0.0, 0.0, 0.650000030875, 0.250000011875, 0.250000011875, 1.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ob0ad"]
+_data = {
+&"RESET": SubResource("Animation_ob0ad"),
+&"fall_asleep": SubResource("Animation_t8nk8")
+}
+
+[node name="BedroomPOV" type="Control" unique_id=248190380]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=528865326]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_x5aus")
+expand_mode = 1
+
+[node name="DoorFrame" type="TextureRect" parent="." unique_id=1625767191]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_jd5ph")
+expand_mode = 1
+
+[node name="Door" type="TextureRect" parent="." unique_id=781478113]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_y1g3b")
+expand_mode = 1
+
+[node name="WindowGlass" type="TextureRect" parent="." unique_id=179991417]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_v1io0")
+expand_mode = 1
+
+[node name="WindowRain" type="Control" parent="." unique_id=582661817]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 780.0
+offset_top = 264.0
+offset_right = 1140.0
+offset_bottom = 681.0
+mouse_filter = 2
+
+[node name="RainStreaks" type="Control" parent="WindowRain" unique_id=1164028913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_ren3m")
+
+[node name="WindowFrame" type="TextureRect" parent="." unique_id=1582045573]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_3sfk7")
+expand_mode = 1
+
+[node name="Bedding" type="TextureRect" parent="." unique_id=91202753]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(960, 1080)
+mouse_filter = 2
+texture = ExtResource("6_252wy")
+expand_mode = 1
+
+[node name="Vignette" type="TextureRect" parent="." unique_id=522165071]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_w3mdx")
+expand_mode = 1
+
+[node name="Eyelids" type="ColorRect" parent="." unique_id=19129025]
+material = SubResource("ShaderMaterial_t8nk8")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="RainAmbience" type="AudioStreamPlayer" parent="." unique_id=996896317]
+stream = ExtResource("9_kiwfa")
+autoplay = true
+bus = &"Ambience"
+
+[node name="BreathingAnimationPlayer" type="AnimationPlayer" parent="." unique_id=189171000]
+libraries/ = SubResource("AnimationLibrary_lboxf")
+autoplay = &"breathing_idle"
+
+[node name="EyelidAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1211658695]
+libraries/ = SubResource("AnimationLibrary_ob0ad")
+autoplay = &"fall_asleep"

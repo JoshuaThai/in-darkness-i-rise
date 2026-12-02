@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://caoriyepq8pq3"]
+
+[ext_resource type="FontFile" uid="uid://c3wboowdmxjqi" path="res://Assets/Shared/Fonts/EBGaramond-Medium.ttf" id="1_it52w"]
+[ext_resource type="Script" uid="uid://bh4cuh7thvkv" path="res://Scripts/MainMenu/credits_menu.gd" id="1_m8dsp"]
+[ext_resource type="FontFile" uid="uid://dvd1ysm0fq7yg" path="res://Assets/Shared/Fonts/EBGaramond-Italic.ttf" id="2_k14bo"]
+[ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="3_mkgk6"]
+[ext_resource type="Script" uid="uid://c3uicf0cpaxm4" path="res://Scripts/MainMenu/menu_button.gd" id="4_75i4h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_32o3s"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.09411765, 0.105882354, 0.09803922, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.23529412, 0.2627451, 0.23921569, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mkgk6"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[node name="CreditsMenu" type="Control" unique_id=1886580508]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m8dsp")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1641187134]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="ModalPanel" type="PanelContainer" parent="." unique_id=1513144620]
+layout_mode = 1
+offset_left = 360.0
+offset_top = 170.0
+offset_right = 1560.0
+offset_bottom = 910.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_32o3s")
+
+[node name="MarginContainer" type="MarginContainer" parent="ModalPanel" unique_id=998832672]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="Content" type="VBoxContainer" parent="ModalPanel/MarginContainer" unique_id=746599658]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content" unique_id=1687429969]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Header" unique_id=2005694429]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("1_it52w")
+theme_override_font_sizes/font_size = 46
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="ModalPanel/MarginContainer/Content/Header" unique_id=1386133489]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_k14bo")
+theme_override_font_sizes/font_size = 24
+text = "Behind the journey."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TopDivider" type="ColorRect" parent="ModalPanel/MarginContainer/Content" unique_id=1170727186]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.23529412, 0.2627451, 0.23921569, 1)
+
+[node name="CreditsContent" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content" unique_id=1313077232]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="StudioGroup" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/CreditsContent" unique_id=1451665733]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="DevelopedByLabel" type="Label" parent="ModalPanel/MarginContainer/Content/CreditsContent/StudioGroup" unique_id=1853909206]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("3_mkgk6")
+theme_override_font_sizes/font_size = 22
+text = "DEVELOPED BY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StudioNameLabel" type="Label" parent="ModalPanel/MarginContainer/Content/CreditsContent/StudioGroup" unique_id=519607502]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("1_it52w")
+theme_override_font_sizes/font_size = 42
+text = "Undead Signal Studios"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DevelopersGroup" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/CreditsContent" unique_id=1759184278]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RoleLabel" type="Label" parent="ModalPanel/MarginContainer/Content/CreditsContent/DevelopersGroup" unique_id=1477294502]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("3_mkgk6")
+theme_override_font_sizes/font_size = 28
+text = "Game Design & Development"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Developers" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content/CreditsContent/DevelopersGroup" unique_id=143557092]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="FSDeveloper" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/CreditsContent/DevelopersGroup/Developers" unique_id=1406352206]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="ModalPanel/MarginContainer/Content/CreditsContent/DevelopersGroup/Developers/FSDeveloper" unique_id=1287349489]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("1_it52w")
+theme_override_font_sizes/font_size = 36
+text = "Freddie Sanchez"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoleLabel" type="Label" parent="ModalPanel/MarginContainer/Content/CreditsContent/DevelopersGroup/Developers/FSDeveloper" unique_id=144008937]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_k14bo")
+theme_override_font_sizes/font_size = 24
+text = "Co-Developer · Story 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JTDeveloper" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/CreditsContent/DevelopersGroup/Developers" unique_id=1650199145]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="ModalPanel/MarginContainer/Content/CreditsContent/DevelopersGroup/Developers/JTDeveloper" unique_id=1969137216]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_fonts/font = ExtResource("1_it52w")
+theme_override_font_sizes/font_size = 36
+text = "Joshua Thaisananikone"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoleLabel" type="Label" parent="ModalPanel/MarginContainer/Content/CreditsContent/DevelopersGroup/Developers/JTDeveloper" unique_id=1303950001]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_k14bo")
+theme_override_font_sizes/font_size = 24
+text = "Co-Developer · Story 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChallengeGroup" type="VBoxContainer" parent="ModalPanel/MarginContainer/Content/CreditsContent" unique_id=2089015624]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="ChallengeLabel" type="Label" parent="ModalPanel/MarginContainer/Content/CreditsContent/ChallengeGroup" unique_id=1217242827]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6784314, 0.7058824, 0.67058825, 1)
+theme_override_fonts/font = ExtResource("3_mkgk6")
+theme_override_font_sizes/font_size = 28
+text = "Created for the Games for Change Student Challenge"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ThemeLabel" type="Label" parent="ModalPanel/MarginContainer/Content/CreditsContent/ChallengeGroup" unique_id=306278666]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("2_k14bo")
+theme_override_font_sizes/font_size = 26
+text = "Bounce Back"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomDivider" type="ColorRect" parent="ModalPanel/MarginContainer/Content" unique_id=2052277727]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.23529412, 0.2627451, 0.23921569, 1)
+
+[node name="Footer" type="HBoxContainer" parent="ModalPanel/MarginContainer/Content" unique_id=1129288131]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="BackButton" type="Button" parent="ModalPanel/MarginContainer/Content/Footer" unique_id=40429235]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.57254905, 0.6, 0.5686275, 1)
+theme_override_colors/font_focus_color = Color(0.8156863, 0.827451, 0.79607844, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0.8862745, 0.9019608, 0.8745098, 1)
+theme_override_colors/font_disabled_color = Color(0.31764707, 0.34117648, 0.31764707, 1)
+theme_override_fonts/font = ExtResource("1_it52w")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mkgk6")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_mkgk6")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_mkgk6")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_mkgk6")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_mkgk6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mkgk6")
+text = "Back"
+flat = true
+script = ExtResource("4_75i4h")

@@ -15,6 +15,7 @@
 [ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="12_rlg4b"]
 [ext_resource type="PackedScene" uid="uid://c8pgu4dn2plx2" path="res://Scenes/MainMenu/story_selection.tscn" id="14_6c6cs"]
 [ext_resource type="PackedScene" uid="uid://dolweyfuhkj87" path="res://Scenes/Shared/settings_menu.tscn" id="15_fo6ee"]
+[ext_resource type="PackedScene" uid="uid://caoriyepq8pq3" path="res://Scenes/MainMenu/credits_menu.tscn" id="16_nqd6t"]
 
 [sub_resource type="Gradient" id="Gradient_agesy"]
 offsets = PackedFloat32Array(0, 0.25, 0.5, 0.8, 1)
@@ -536,6 +537,10 @@ visible = false
 layout_mode = 1
 
 [node name="SettingsMenu" parent="." unique_id=1756846342 instance=ExtResource("15_fo6ee")]
+visible = false
+layout_mode = 1
+
+[node name="CreditsMenu" parent="." unique_id=1886580508 instance=ExtResource("16_nqd6t")]
 visible = false
 layout_mode = 1
 

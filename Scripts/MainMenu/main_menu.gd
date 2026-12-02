@@ -17,7 +17,7 @@ extends Control
 @onready var story_selection: StorySelection = $StorySelection
 
 @onready var settings_menu: SettingsMenu = $SettingsMenu
-
+@onready var credits_menu: CreditsMenu = $CreditsMenu
 #endregion
 
 
@@ -28,6 +28,7 @@ var story_return_button: Button
 var story_return_focus_visible: bool = false
 
 var settings_return_focus_visible: bool = false
+var credits_return_focus_visible: bool = false
 
 #region Initialization
 
@@ -44,6 +45,7 @@ func _ready() -> void:
 	story_selection.story_selected.connect(_on_story_selected)
 	story_selection.closed.connect(_on_story_selection_closed)
 	settings_menu.closed.connect(_on_settings_menu_closed)
+	credits_menu.closed.connect(_on_credits_menu_closed)
 	play_intro()
 
 
@@ -263,7 +265,15 @@ func _on_settings_pressed() -> void:
 
 
 func _on_credits_pressed() -> void:
-	print("Credits selected")
+	if intro_playing or credits_menu.visible or settings_menu.visible or story_selection.visible:
+		return
+	
+	credits_return_focus_visible = credits_button.has_focus(true)
+	
+	set_menu_interactive(false)
+	fade_main_menu(0.0)
+	
+	credits_menu.open_credits(credits_return_focus_visible)
 
 
 func _on_exit_pressed() -> void:
@@ -279,6 +289,17 @@ func _on_settings_menu_closed() -> void:
 	
 	settings_button.grab_focus(not settings_return_focus_visible)
 	settings_return_focus_visible = false
+
+
+func _on_credits_menu_closed() -> void:
+	var tween: Tween = fade_main_menu(1.0)
+	
+	await tween.finished
+	
+	set_menu_interactive(true)
+	
+	credits_button.grab_focus(not credits_return_focus_visible)
+	credits_return_focus_visible = false
 
 
 #endregion
