@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bun6oxorolysm"]
 
+[ext_resource type="Script" uid="uid://d3ncb5fedoxjl" path="res://Scripts/FS/Opening/bedroom_pov.gd" id="1_ob0ad"]
 [ext_resource type="Texture2D" uid="uid://bavmodp5muyh0" path="res://Assets/FS/Environments/Bedroom/bedroom_background.png" id="1_x5aus"]
 [ext_resource type="Texture2D" uid="uid://dxkalchfoyu8l" path="res://Assets/FS/Environments/Bedroom/bedroom_door_frame.png" id="2_jd5ph"]
 [ext_resource type="Texture2D" uid="uid://cw0rik7o0wbip" path="res://Assets/FS/Environments/Bedroom/bedroom_door.png" id="3_y1g3b"]
@@ -10,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dhjqmihy65kaj" path="res://Assets/FS/Environments/Bedroom/bedroom_vignette.png" id="7_w3mdx"]
 [ext_resource type="AudioStream" uid="uid://6r2dqnnhh5jb" path="res://Assets/FS/Audio/Ambience/rain_indoor.ogg" id="9_kiwfa"]
 [ext_resource type="Shader" uid="uid://c8vsmd5e82aau" path="res://Scripts/FS/Opening/Shaders/eyelids.gdshader" id="9_lboxf"]
+[ext_resource type="PackedScene" uid="uid://brkyhc2sc5f8" path="res://Scenes/Shared/cinematic_dialogue.tscn" id="10_t8nk8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t8nk8"]
 shader = ExtResource("9_lboxf")
@@ -101,6 +103,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("1_ob0ad")
 
 [node name="Background" type="TextureRect" parent="." unique_id=528865326]
 layout_mode = 1
@@ -210,6 +213,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="CinematicDialogue" parent="." unique_id=90171759 instance=ExtResource("10_t8nk8")]
+layout_mode = 1
+
 [node name="RainAmbience" type="AudioStreamPlayer" parent="." unique_id=996896317]
 stream = ExtResource("9_kiwfa")
 autoplay = true
@@ -221,4 +227,3 @@ autoplay = &"breathing_idle"
 
 [node name="EyelidAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1211658695]
 libraries/ = SubResource("AnimationLibrary_ob0ad")
-autoplay = &"fall_asleep"
