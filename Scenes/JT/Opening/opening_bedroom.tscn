@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bguwnxkuf22it"]
+
+[ext_resource type="Texture2D" uid="uid://dkaeucjc0li8q" path="res://Scenes/JT/Backgrounds/JoshBedroom.png" id="1_8o8qa"]
+[ext_resource type="PackedScene" uid="uid://gppqfc17rrt1" path="res://Assets/JT/Characters/Josh/Josh.tscn" id="2_oll8p"]
+
+[node name="OpeningBedroom" type="Control" unique_id=1206928370]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1173082848]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_8o8qa")
+
+[node name="Josh" parent="." unique_id=1487948537 instance=ExtResource("2_oll8p")]
+position = Vector2(318, 829)
