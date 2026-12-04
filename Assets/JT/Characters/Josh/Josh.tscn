@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://gppqfc17rrt1"]
 
+[ext_resource type="Script" uid="uid://d11ktmdnkejob" path="res://Scripts/JT/josh.gd" id="1_11gmw"]
 [ext_resource type="Texture2D" uid="uid://bopdu65e2ctc8" path="res://Assets/JT/Characters/Josh/josh-idle-ss.png" id="1_an6qn"]
 [ext_resource type="Texture2D" uid="uid://bo14rx5601u3c" path="res://Assets/JT/Characters/Josh/josh-walking-ss.png" id="1_lgdka"]
 [ext_resource type="Texture2D" uid="uid://cp6sm3kq0gk6i" path="res://Assets/JT/Characters/Josh/josh-sitting-at-desk-ss.png" id="2_y32ld"]
@@ -195,8 +196,10 @@ radius = 8.0
 height = 54.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=693839287]
+script = ExtResource("1_11gmw")
 
 [node name="Josh" type="AnimatedSprite2D" parent="." unique_id=1487948537]
+unique_name_in_owner = true
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_t2fap")
 animation = &"Idle"
