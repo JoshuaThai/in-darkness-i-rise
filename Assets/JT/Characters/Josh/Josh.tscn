@@ -193,7 +193,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y32ld"]
 radius = 8.0
-height = 54.0
+height = 52.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=693839287]
 script = ExtResource("1_11gmw")
@@ -202,11 +202,10 @@ script = ExtResource("1_11gmw")
 unique_name_in_owner = true
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_t2fap")
-animation = &"Idle"
-autoplay = "Idle"
+animation = &"Sitting At Desk"
 
 [node name="Camera2D" type="Camera2D" parent="Josh" unique_id=2084153761]
-zoom = Vector2(3, 3)
+zoom = Vector2(4, 4)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1704800476]
 position = Vector2(0, 6)

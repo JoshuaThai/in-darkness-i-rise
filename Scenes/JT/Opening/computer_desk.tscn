@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dcquplodn6h1s"]
+
+[ext_resource type="Texture2D" uid="uid://b2y7g0sp5hi2l" path="res://Assets/JT/Objects/Opening Bedroom/ComputerDeskOff.png" id="1_aiwhf"]
+[ext_resource type="Texture2D" uid="uid://dl2x26kb1bvor" path="res://Assets/JT/Objects/Opening Bedroom/ComputerDeskOn.png" id="2_rts68"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpj1x"]
+atlas = ExtResource("1_aiwhf")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1d0c"]
+atlas = ExtResource("2_rts68")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ye1qs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpj1x")
+}],
+"loop": true,
+"name": &"Off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1d0c")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="ComputerDesk" type="AnimatedSprite2D" unique_id=2009106000]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_ye1qs")

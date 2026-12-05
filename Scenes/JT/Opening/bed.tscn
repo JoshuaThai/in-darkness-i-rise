@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d2gt0rrn84xdo"]
+
+[ext_resource type="Texture2D" uid="uid://c3qxdbjonduhl" path="res://Assets/JT/Objects/Opening Bedroom/Sleeping in Bed.png" id="1_c7x77"]
+[ext_resource type="Texture2D" uid="uid://ch1jkuc5i3mr" path="res://Assets/JT/Objects/Opening Bedroom/Bed.png" id="2_je1qq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0br4"]
+atlas = ExtResource("1_c7x77")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1t48f"]
+atlas = ExtResource("2_je1qq")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_54tqf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0br4")
+}],
+"loop": true,
+"name": &"Sleeping In Bed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1t48f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bed" type="AnimatedSprite2D" unique_id=651947066]
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_54tqf")
+frame_progress = 0.4188014
