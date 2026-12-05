@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://bbt0lkvjs71gt"]
+
+[ext_resource type="Texture2D" uid="uid://bx4881t0l314d" path="res://Assets/FS/Cinematics/Opening/Shot02/shot_02_background.png" id="1_ytdj4"]
+[ext_resource type="Script" uid="uid://6e7dfu3rik7q" path="res://Scripts/FS/Opening/window_rain.gd" id="2_5d0np"]
+[ext_resource type="Texture2D" uid="uid://c2y8mkw0hqpbo" path="res://Assets/FS/Cinematics/Opening/Shot02/shot_02_father.png" id="2_b8841"]
+[ext_resource type="Texture2D" uid="uid://csvdomvewlit1" path="res://Assets/FS/Cinematics/Opening/Shot02/shot_02_mother.png" id="3_xe0de"]
+[ext_resource type="Texture2D" uid="uid://drftfcyt01ma3" path="res://Assets/FS/Cinematics/Opening/Shot02/shot_02_freddie.png" id="4_53rdg"]
+[ext_resource type="Texture2D" uid="uid://lfi6mdpcr28u" path="res://Assets/FS/Cinematics/Opening/Shot02/shot_02_vignette.png" id="5_3tes1"]
+
+[node name="ConcernedParents" type="Control" unique_id=1756453513]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=30673901]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_ytdj4")
+expand_mode = 1
+
+[node name="WindowRain" type="Control" parent="." unique_id=2137496290]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeftPane" type="Control" parent="WindowRain" unique_id=36294540]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 294.0
+offset_top = 264.0
+offset_right = 501.0
+offset_bottom = 396.0
+mouse_filter = 2
+
+[node name="RainStreaks" type="Control" parent="WindowRain/TopLeftPane" unique_id=234001584]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_5d0np")
+drop_count = 8
+minimum_length = 14.0
+maximum_length = 28.0
+maximum_opacity = 0.3
+
+[node name="TopRightPane" type="Control" parent="WindowRain" unique_id=1124699196]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 519.0
+offset_top = 264.0
+offset_right = 726.0
+offset_bottom = 396.0
+mouse_filter = 2
+
+[node name="RainStreaks" type="Control" parent="WindowRain/TopRightPane" unique_id=609138338]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_5d0np")
+drop_count = 8
+minimum_length = 14.0
+maximum_length = 28.0
+maximum_opacity = 0.3
+
+[node name="BottomLeftPane" type="Control" parent="WindowRain" unique_id=1054170030]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 294.0
+offset_top = 414.0
+offset_right = 501.0
+offset_bottom = 546.0
+mouse_filter = 2
+
+[node name="RainStreaks" type="Control" parent="WindowRain/BottomLeftPane" unique_id=1774857398]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_5d0np")
+drop_count = 8
+minimum_length = 14.0
+maximum_length = 28.0
+maximum_opacity = 0.3
+
+[node name="BottomRightPane" type="Control" parent="WindowRain" unique_id=392586458]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 519.0
+offset_top = 414.0
+offset_right = 726.0
+offset_bottom = 546.0
+mouse_filter = 2
+
+[node name="RainStreaks" type="Control" parent="WindowRain/BottomRightPane" unique_id=235584334]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_5d0np")
+drop_count = 8
+minimum_length = 14.0
+maximum_length = 28.0
+maximum_opacity = 0.3
+
+[node name="Father" type="TextureRect" parent="." unique_id=4358562]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_b8841")
+expand_mode = 1
+
+[node name="Mother" type="TextureRect" parent="." unique_id=762989310]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_xe0de")
+expand_mode = 1
+
+[node name="Freddie" type="TextureRect" parent="." unique_id=263839254]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_53rdg")
+expand_mode = 1
+
+[node name="Vignette" type="TextureRect" parent="." unique_id=528191346]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_3tes1")
+expand_mode = 1

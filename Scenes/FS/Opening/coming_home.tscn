@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://d0wr3205y037"]
+
+[ext_resource type="Texture2D" uid="uid://cgtod8l25owcy" path="res://Assets/FS/Cinematics/Opening/Shot01/shot_01_background.png" id="1_rkhg7"]
+[ext_resource type="Texture2D" uid="uid://k1gxgk4yy8dk" path="res://Assets/FS/Cinematics/Opening/Shot01/shot_01_freddie.png" id="2_6tja8"]
+[ext_resource type="Script" uid="uid://6e7dfu3rik7q" path="res://Scripts/FS/Opening/window_rain.gd" id="2_gu17s"]
+[ext_resource type="Texture2D" uid="uid://gsc45e4jxh1v" path="res://Assets/FS/Cinematics/Opening/Shot01/shot_01_vignette.png" id="3_gdd6r"]
+
+[node name="ComingHome" type="Control" unique_id=1722136944]
+texture_filter = 2
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=840011716]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_rkhg7")
+expand_mode = 1
+
+[node name="DoorwayRain" type="Control" parent="." unique_id=925883459]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 630.0
+offset_top = 240.0
+offset_right = 1110.0
+offset_bottom = 870.0
+mouse_filter = 2
+
+[node name="RainStreaks" type="Control" parent="DoorwayRain" unique_id=1320648596]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_gu17s")
+drop_count = 60
+minimum_speed = 240.0
+maximum_speed = 440.0
+minimum_length = 24.0
+maximum_length = 48.0
+minimum_opacity = 0.2
+maximum_opacity = 0.4
+
+[node name="Freddie" type="TextureRect" parent="." unique_id=1201785923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_6tja8")
+expand_mode = 1
+
+[node name="Vignette" type="TextureRect" parent="." unique_id=811763881]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_gdd6r")
+expand_mode = 1
