@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c3qxdbjonduhl" path="res://Assets/JT/Objects/Opening Bedroom/Sleeping in Bed.png" id="1_c7x77"]
 [ext_resource type="Texture2D" uid="uid://ch1jkuc5i3mr" path="res://Assets/JT/Objects/Opening Bedroom/Bed.png" id="2_je1qq"]
+[ext_resource type="Script" uid="uid://bm117ub4nc4ob" path="res://Scripts/JT/bed.gd" id="3_je1qq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q0br4"]
 atlas = ExtResource("1_c7x77")
@@ -30,8 +31,20 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c7x77"]
+size = Vector2(52, 25.333332)
+
 [node name="Bed" type="AnimatedSprite2D" unique_id=651947066]
 texture_filter = 1
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_54tqf")
 frame_progress = 0.4188014
+script = ExtResource("3_je1qq")
+
+[node name="Bed" type="StaticBody2D" parent="." unique_id=1040312067]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed" unique_id=1784494568]
+position = Vector2(2, 19.333334)
+shape = SubResource("RectangleShape2D_c7x77")

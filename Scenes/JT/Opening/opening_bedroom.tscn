@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://d2gt0rrn84xdo" path="res://Scenes/JT/Opening/bed.tscn" id="3_4gc2f"]
 [ext_resource type="PackedScene" uid="uid://ccb23ar53fcba" path="res://Scenes/JT/Opening/door.tscn" id="4_ssa50"]
 [ext_resource type="PackedScene" uid="uid://dcquplodn6h1s" path="res://Scenes/JT/Opening/computer_desk.tscn" id="5_wewbd"]
+[ext_resource type="PackedScene" uid="uid://d0pn2xlk40u8m" path="res://Scenes/JT/Opening/mom.tscn" id="7_jyv3v"]
+[ext_resource type="PackedScene" uid="uid://d2ml0lhvpe6oe" path="res://Scenes/JT/subtitles.tscn" id="8_chj7y"]
+[ext_resource type="PackedScene" uid="uid://cm01djp4bai0c" path="res://Scenes/JT/Opening/interact_label.tscn" id="9_n173p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oll8p"]
 size = Vector2(1920, 221)
@@ -25,18 +28,20 @@ offset_bottom = 40.0
 texture = ExtResource("1_8o8qa")
 
 [node name="Bed" parent="." unique_id=651947066 instance=ExtResource("3_4gc2f")]
+unique_name_in_owner = true
 position = Vector2(906.00006, 812)
 
 [node name="Door" parent="." unique_id=1469110999 instance=ExtResource("4_ssa50")]
+unique_name_in_owner = true
 position = Vector2(581, 826.99994)
 animation = &"default"
 
 [node name="ComputerDesk" parent="." unique_id=2009106000 instance=ExtResource("5_wewbd")]
-position = Vector2(712, 827)
+position = Vector2(691, 827)
 
 [node name="Josh" parent="." unique_id=1487948537 instance=ExtResource("2_oll8p")]
 unique_name_in_owner = true
-position = Vector2(713, 829)
+position = Vector2(692, 829)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=545558103]
 position = Vector2(0, 980)
@@ -57,3 +62,15 @@ position = Vector2(521, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightBorder" unique_id=2040384805]
 position = Vector2(443, 791)
 shape = SubResource("RectangleShape2D_4gc2f")
+
+[node name="Mom" parent="." unique_id=720719226 instance=ExtResource("7_jyv3v")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(614, 827)
+
+[node name="Subtitles" parent="." unique_id=506297474 instance=ExtResource("8_chj7y")]
+unique_name_in_owner = true
+visible = false
+
+[node name="InteractLabel" parent="." unique_id=2058071157 instance=ExtResource("9_n173p")]
+unique_name_in_owner = true

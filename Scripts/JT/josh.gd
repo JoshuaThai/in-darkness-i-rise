@@ -4,21 +4,40 @@ extends CharacterBody2D
 @export var jump_velocity: float = -450.0
 @export var gravity: float = 980.0
 
+@onready var raycast = %RayCast2D
+
 var sitting = false
+var last_collider = null
 
 func sit_down():
 	sitting = true
+	
+func stand_up():
+	sitting = false
+	
+func look_left():
+	%Josh.flip_h = true
+	if raycast.target_position.x > 0:
+		raycast.target_position.x *= -1
+	
+func look_right():
+	%Josh.flip_h = false
+	if raycast.target_position.x < 0:
+		raycast.target_position.x *= -1
+
+func play_idle():
+	%Josh.play("Idle")
 
 func get_input(delta):
 	if sitting: return
 	var input_direction = Input.get_axis("Backward", "Forward")
 	print("Input Direction: ", input_direction)
 #	Change the direction that the character is facing.
-	if input_direction< 0:
-		%Josh.flip_h = true
+	if input_direction < 0:
+		look_left()
 		%Josh.play("Walking")
 	elif input_direction > 0: 
-		%Josh.flip_h = false
+		look_right()
 		%Josh.play("Walking")
 	else:
 		%Josh.play("Idle")
@@ -29,6 +48,29 @@ func get_input(delta):
 		
 	velocity.x = input_direction * speed
 
+func _input(event: InputEvent):
+	#if not raycast.is_colliding():
+		#%InteractLabel.hide()
+	if raycast.is_colliding() and not sitting:
+		var collidingObject = raycast.get_collider()
+#		Will eventually all objects into a group to reduce
+# hard-coding.
+		#if collidingObject.name == "Computer":
+			#%InteractLabel.show()
+			#%InteractLabel.set_label("Interact With " + collidingObject.name)
+		#for object in collidingObjects:
+		if event.is_action_pressed("Interact"):
+			collidingObject.get_parent().interact_with_object()
+		last_collider = collidingObject
+			
 func _physics_process(delta):
 	get_input(delta)
+	if raycast.is_colliding() and not sitting:
+		var collidingObject = raycast.get_collider()
+#		Will eventually all objects into a group to reduce
+# hard-coding.
+		%InteractLabel.show()
+		%InteractLabel.set_label("Interact With " + collidingObject.name)
+	else:
+		%InteractLabel.hide()
 	move_and_slide()

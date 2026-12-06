@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b2y7g0sp5hi2l" path="res://Assets/JT/Objects/Opening Bedroom/ComputerDeskOff.png" id="1_aiwhf"]
 [ext_resource type="Texture2D" uid="uid://dl2x26kb1bvor" path="res://Assets/JT/Objects/Opening Bedroom/ComputerDeskOn.png" id="2_rts68"]
+[ext_resource type="Script" uid="uid://wob5hiwru3o0" path="res://Scripts/JT/computer_desk.gd" id="3_rts68"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wpj1x"]
 atlas = ExtResource("1_aiwhf")
@@ -30,6 +31,18 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aiwhf"]
+size = Vector2(45, 31)
+
 [node name="ComputerDesk" type="AnimatedSprite2D" unique_id=2009106000]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_ye1qs")
+script = ExtResource("3_rts68")
+
+[node name="Computer" type="StaticBody2D" parent="." unique_id=1454466189]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Computer" unique_id=2094753996]
+position = Vector2(0.5, 16.5)
+shape = SubResource("RectangleShape2D_aiwhf")
