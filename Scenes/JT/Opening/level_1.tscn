@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://bhaicc7yq0o1g" path="res://Scenes/JT/shadower.tscn" id="5_rdogq"]
 [ext_resource type="PackedScene" uid="uid://cm01djp4bai0c" path="res://Scenes/JT/Opening/interact_label.tscn" id="6_c8ncj"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c8ncj"]
+size = Vector2(20, 200)
+
 [node name="Level1" type="Control" unique_id=1485251186]
 layout_mode = 3
 anchors_preset = 0
@@ -19,8 +22,8 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_8oert")
 
-[node name="CharacterBody2D" parent="." unique_id=693839287 instance=ExtResource("2_lmsy2")]
-position = Vector2(448, 2373)
+[node name="Josh" parent="." unique_id=693839287 instance=ExtResource("2_lmsy2")]
+position = Vector2(516, 2373)
 floor_max_angle = 1.3089969
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=75775387]
@@ -48,3 +51,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0)
+
+[node name="Border" type="StaticBody2D" parent="." unique_id=931210990]
+position = Vector2(1902, 1924)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border" unique_id=377095609]
+shape = SubResource("RectangleShape2D_c8ncj")
+
+[node name="Border2" type="StaticBody2D" parent="." unique_id=1832038184]
+position = Vector2(455, 2344)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border2" unique_id=1241952281]
+shape = SubResource("RectangleShape2D_c8ncj")

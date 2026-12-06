@@ -63,9 +63,10 @@ func _input(event: InputEvent):
 		var collidingObject = raycast.get_collider()
 #		Will eventually all objects into a group to reduce
 # hard-coding.
-		#if collidingObject.name == "Computer":
-			#%InteractLabel.show()
-			#%InteractLabel.set_label("Interact With " + collidingObject.name)
+		if (collidingObject.name == "Bed" 
+		and owner.tutorialDialogueIndex == 1):
+			return
+			
 		#for object in collidingObjects:
 		if event.is_action_pressed("interact"):
 			collidingObject.get_parent().interact_with_object()
@@ -91,6 +92,9 @@ func _physics_process(delta):
 		var collidingObject = raycast.get_collider()
 #		Will eventually all objects into a group to reduce
 # hard-coding.
+		if (collidingObject.name == "Bed" 
+		and owner.tutorialDialogueIndex == 1):
+			return
 		%InteractLabel.show()
 		%InteractLabel.set_label("Interact With " + collidingObject.name)
 	else:
