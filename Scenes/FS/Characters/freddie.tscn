@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b8eyu0fnhbpea"]
 
+[ext_resource type="Script" uid="uid://d7qss5y5w2to" path="res://Scripts/FS/Characters/freddie.gd" id="1_ijt12"]
 [ext_resource type="Texture2D" uid="uid://cvuo00wh63ry1" path="res://Assets/FS/Characters/Freddie/freddie_idle.png" id="1_mlik1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_e8asy"]
@@ -18,6 +19,7 @@ size = Vector2(54, 168)
 
 [node name="Freddie" type="CharacterBody2D" unique_id=1295068014]
 texture_filter = 1
+script = ExtResource("1_ijt12")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=546859017]
 position = Vector2(0, -84)

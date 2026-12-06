@@ -22,6 +22,7 @@ extends Control
 
 
 const INTRO_ANIMATION: StringName = &"menu_intro"
+const FS_OPENING_SCENE: String = "res://Scenes/FS/Opening/opening_intro.tscn"
 
 var intro_playing: bool = true
 var story_return_button: Button
@@ -189,6 +190,16 @@ func _on_story_selected(story_id: StringName, selection_mode: StringName, overwr
 		continue_story(story_id)
 
 
+func load_story_scene(story_id: String) -> void:
+	if story_id != "fs":
+		return
+
+	var error: Error = get_tree().change_scene_to_file(FS_OPENING_SCENE)
+
+	if error != OK:
+		push_error("Unable to load Story 1: " + error_string(error))
+
+
 #endregion
 
 
@@ -216,6 +227,7 @@ func start_new_story(story_id: StringName, overwrite: bool = false) -> void:
 	story_selection.close_selection()
 	
 	# Load the selected story once its opening scene is ready.
+	load_story_scene(story_id)
 
 
 func continue_story(story_id: StringName) -> void:
@@ -232,6 +244,7 @@ func continue_story(story_id: StringName) -> void:
 	story_selection.close_selection()
 	
 	# Resume from the saved checkpoint once gameplay is implemented.
+	load_story_scene(story_id)
 
 #endregion
 

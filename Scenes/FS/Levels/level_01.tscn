@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c7bn5gel0bsna"]
+
+[ext_resource type="PackedScene" uid="uid://b8eyu0fnhbpea" path="res://Scenes/FS/Characters/freddie.tscn" id="1_7l50s"]
+[ext_resource type="Script" uid="uid://ngej6wmqq2nc" path="res://Scripts/FS/Levels/level_01.gd" id="1_84g2k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7l50s"]
+size = Vector2(760, 230)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_84g2k"]
+size = Vector2(1040, 290)
+
+[node name="Level01" type="Node2D" unique_id=1307703301]
+texture_filter = 1
+script = ExtResource("1_84g2k")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1755291702]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.52156866, 0.52156866, 0.52156866, 1)
+
+[node name="Terrain" type="Node2D" parent="." unique_id=1354922548]
+
+[node name="Ground01" type="StaticBody2D" parent="Terrain" unique_id=128734620]
+position = Vector2(380, 965)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Ground01" unique_id=1171305403]
+shape = SubResource("RectangleShape2D_7l50s")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Ground01" unique_id=1943950992]
+offset_left = -380.0
+offset_top = -115.0
+offset_right = 380.0
+offset_bottom = 115.0
+mouse_filter = 2
+color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+
+[node name="Ground02" type="StaticBody2D" parent="Terrain" unique_id=567369410]
+position = Vector2(1400, 935)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Ground02" unique_id=385616895]
+shape = SubResource("RectangleShape2D_84g2k")
+
+[node name="ColorRect" type="ColorRect" parent="Terrain/Ground02" unique_id=1971888552]
+offset_left = -520.0
+offset_top = -145.0
+offset_right = 520.0
+offset_bottom = 145.0
+mouse_filter = 2
+color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1379884650]
+position = Vector2(300, 850)
+
+[node name="Freddie" parent="." unique_id=1295068014 instance=ExtResource("1_7l50s")]
+position = Vector2(300, 850)
