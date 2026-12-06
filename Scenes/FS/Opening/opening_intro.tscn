@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://uc0k8ux6avrj"]
+
+[ext_resource type="Script" uid="uid://1sebmkdj021w" path="res://Scripts/FS/Opening/opening_intro.gd" id="1_01wp6"]
+[ext_resource type="PackedScene" uid="uid://d0wr3205y037" path="res://Scenes/FS/Opening/coming_home.tscn" id="1_8hi32"]
+[ext_resource type="PackedScene" uid="uid://bbt0lkvjs71gt" path="res://Scenes/FS/Opening/concerned_parents.tscn" id="2_4ajdu"]
+[ext_resource type="PackedScene" uid="uid://l5funn61ds0g" path="res://Scenes/FS/Opening/hallway.tscn" id="3_01wp6"]
+[ext_resource type="PackedScene" uid="uid://brkyhc2sc5f8" path="res://Scenes/Shared/cinematic_dialogue.tscn" id="4_ix60q"]
+[ext_resource type="AudioStream" uid="uid://6r2dqnnhh5jb" path="res://Assets/FS/Audio/Ambience/rain_indoor.ogg" id="5_4ajdu"]
+
+[node name="OpeningIntro" type="Control" unique_id=1451834344]
+texture_filter = 2
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_01wp6")
+
+[node name="ShotContainer" type="Control" parent="." unique_id=1054512466]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ComingHome" parent="ShotContainer" unique_id=1722136944 instance=ExtResource("1_8hi32")]
+layout_mode = 1
+
+[node name="ConcernedParents" parent="ShotContainer" unique_id=1756453513 instance=ExtResource("2_4ajdu")]
+layout_mode = 1
+
+[node name="Hallway" parent="ShotContainer" unique_id=2055758766 instance=ExtResource("3_01wp6")]
+layout_mode = 1
+
+[node name="CinematicDialogue" parent="." unique_id=90171759 instance=ExtResource("4_ix60q")]
+layout_mode = 1
+
+[node name="RainAmbience" type="AudioStreamPlayer" parent="." unique_id=982362142]
+stream = ExtResource("5_4ajdu")
+volume_db = -4.0
+bus = &"Ambience"
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=1261051345]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

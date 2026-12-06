@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://l5funn61ds0g"]
+
+[ext_resource type="Texture2D" uid="uid://bbvq5bfr87bx0" path="res://Assets/FS/Cinematics/Opening/Shot03/shot_03_background.png" id="1_frk3l"]
+[ext_resource type="Texture2D" uid="uid://hkmxapgixke0" path="res://Assets/FS/Cinematics/Opening/Shot03/shot_03_vignette.png" id="2_frk3l"]
+[ext_resource type="Texture2D" uid="uid://dvucdrln7q742" path="res://Assets/FS/Cinematics/Opening/Shot03/shot_03_freddie.png" id="3_frk3l"]
+
+[node name="Hallway" type="Control" unique_id=1722136944]
+texture_filter = 2
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=840011716]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_frk3l")
+expand_mode = 1
+
+[node name="Freddie" type="TextureRect" parent="." unique_id=1201785923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_frk3l")
+expand_mode = 1
+
+[node name="Vignette" type="TextureRect" parent="." unique_id=811763881]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_frk3l")
+expand_mode = 1
