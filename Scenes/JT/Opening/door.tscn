@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://ccb23ar53fcba"]
+
+[ext_resource type="Texture2D" uid="uid://bb34yuhtibap" path="res://Assets/JT/Objects/Opening Bedroom/OpenDoor.png" id="1_mh4a6"]
+[ext_resource type="Texture2D" uid="uid://d3ewptepcl5u6" path="res://Assets/JT/Objects/Opening Bedroom/ClosedDoor.png" id="1_ueu47"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w10vd"]
+atlas = ExtResource("1_mh4a6")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh4a6"]
+atlas = ExtResource("1_ueu47")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w10vd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w10vd")
+}],
+"loop": true,
+"name": &"Open Door",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh4a6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Door" type="AnimatedSprite2D" unique_id=1469110999]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_w10vd")
+animation = &"Open Door"

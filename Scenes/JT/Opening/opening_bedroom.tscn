@@ -1,11 +1,25 @@
 [gd_scene format=3 uid="uid://bguwnxkuf22it"]
 
 [ext_resource type="Texture2D" uid="uid://dkaeucjc0li8q" path="res://Scenes/JT/Backgrounds/JoshBedroom.png" id="1_8o8qa"]
+[ext_resource type="Script" uid="uid://b33csnc4dyhll" path="res://Scripts/JT/opening_bedroom.gd" id="1_r5ud7"]
 [ext_resource type="PackedScene" uid="uid://gppqfc17rrt1" path="res://Assets/JT/Characters/Josh/Josh.tscn" id="2_oll8p"]
+[ext_resource type="PackedScene" uid="uid://d2gt0rrn84xdo" path="res://Scenes/JT/Opening/bed.tscn" id="3_4gc2f"]
+[ext_resource type="PackedScene" uid="uid://ccb23ar53fcba" path="res://Scenes/JT/Opening/door.tscn" id="4_ssa50"]
+[ext_resource type="PackedScene" uid="uid://dcquplodn6h1s" path="res://Scenes/JT/Opening/computer_desk.tscn" id="5_wewbd"]
+[ext_resource type="PackedScene" uid="uid://d0pn2xlk40u8m" path="res://Scenes/JT/Opening/mom.tscn" id="7_jyv3v"]
+[ext_resource type="PackedScene" uid="uid://d2ml0lhvpe6oe" path="res://Scenes/JT/subtitles.tscn" id="8_chj7y"]
+[ext_resource type="PackedScene" uid="uid://cm01djp4bai0c" path="res://Scenes/JT/Opening/interact_label.tscn" id="9_n173p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oll8p"]
+size = Vector2(1920, 221)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gc2f"]
+size = Vector2(20, 136)
 
 [node name="OpeningBedroom" type="Control" unique_id=1206928370]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_r5ud7")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1173082848]
 layout_mode = 0
@@ -13,5 +27,72 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_8o8qa")
 
+[node name="Bed" parent="." unique_id=651947066 instance=ExtResource("3_4gc2f")]
+unique_name_in_owner = true
+position = Vector2(906.00006, 812)
+
+[node name="Door" parent="." unique_id=1469110999 instance=ExtResource("4_ssa50")]
+unique_name_in_owner = true
+position = Vector2(581, 826.99994)
+animation = &"default"
+
+[node name="ComputerDesk" parent="." unique_id=2009106000 instance=ExtResource("5_wewbd")]
+position = Vector2(691, 827)
+
 [node name="Josh" parent="." unique_id=1487948537 instance=ExtResource("2_oll8p")]
-position = Vector2(318, 829)
+unique_name_in_owner = true
+position = Vector2(692, 829)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=545558103]
+position = Vector2(0, 980)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=901310249]
+position = Vector2(960, -10.5)
+shape = SubResource("RectangleShape2D_oll8p")
+
+[node name="LeftBorder" type="StaticBody2D" parent="." unique_id=1522309223]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBorder" unique_id=1853950327]
+position = Vector2(443, 791)
+shape = SubResource("RectangleShape2D_4gc2f")
+
+[node name="RightBorder" type="StaticBody2D" parent="." unique_id=1379269187]
+position = Vector2(521, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBorder" unique_id=2040384805]
+position = Vector2(443, 791)
+shape = SubResource("RectangleShape2D_4gc2f")
+
+[node name="Mom" parent="." unique_id=720719226 instance=ExtResource("7_jyv3v")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(614, 827)
+
+[node name="Subtitles" parent="." unique_id=506297474 instance=ExtResource("8_chj7y")]
+unique_name_in_owner = true
+visible = false
+
+[node name="InteractLabel" parent="." unique_id=2058071157 instance=ExtResource("9_n173p")]
+unique_name_in_owner = true
+
+[node name="TutorialLabel" type="CanvasLayer" parent="." unique_id=2117906230]
+unique_name_in_owner = true
+visible = false
+
+[node name="MarginContainer" type="PanelContainer" parent="TutorialLabel" unique_id=818866251]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -478.5
+offset_top = -166.0
+offset_right = 478.5
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="TutorialLabel/MarginContainer" unique_id=1510061052]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Move Around By Click W and A."

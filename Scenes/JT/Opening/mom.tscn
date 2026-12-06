@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d0pn2xlk40u8m"]
+
+[ext_resource type="Texture2D" uid="uid://bx2bvx4m2hsio" path="res://Assets/JT/Characters/Mom/mom-sprite.png" id="1_k3mka"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_busr8"]
+atlas = ExtResource("1_k3mka")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pworg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_busr8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Mom" type="AnimatedSprite2D" unique_id=720719226]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_pworg")
