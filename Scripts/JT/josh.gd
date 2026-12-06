@@ -7,6 +7,8 @@ extends CharacterBody2D
 @onready var raycast = %RayCast2D
 
 var sitting = false
+var inTutorial = true
+var tutorialIndex = 0
 var last_collider = null
 
 func sit_down():
@@ -36,9 +38,13 @@ func get_input(delta):
 	if input_direction < 0:
 		look_left()
 		%Josh.play("Walking")
+		if owner.tutorialDialogueIndex == 0:
+			owner.resume_tutorial()
 	elif input_direction > 0: 
 		look_right()
 		%Josh.play("Walking")
+		if owner.tutorialDialogueIndex == 0:
+			owner.resume_tutorial()
 	else:
 		%Josh.play("Idle")
 		
@@ -51,7 +57,8 @@ func get_input(delta):
 func _input(event: InputEvent):
 	#if not raycast.is_colliding():
 		#%InteractLabel.hide()
-	if raycast.is_colliding() and not sitting:
+	raycast.force_raycast_update()
+	if raycast.is_colliding() and (not sitting and owner.tutorialDialogueIndex >= 1):
 		var collidingObject = raycast.get_collider()
 #		Will eventually all objects into a group to reduce
 # hard-coding.
@@ -61,16 +68,20 @@ func _input(event: InputEvent):
 		#for object in collidingObjects:
 		if event.is_action_pressed("Interact"):
 			collidingObject.get_parent().interact_with_object()
+			if owner.tutorialDialogueIndex == 2:
+				owner.resume_tutorial()
 		last_collider = collidingObject
 			
 func _physics_process(delta):
 	get_input(delta)
-	if raycast.is_colliding() and not sitting:
+	raycast.force_raycast_update()
+	if raycast.is_colliding() and (not sitting and owner.tutorialDialogueIndex >= 1):
 		var collidingObject = raycast.get_collider()
 #		Will eventually all objects into a group to reduce
 # hard-coding.
 		%InteractLabel.show()
 		%InteractLabel.set_label("Interact With " + collidingObject.name)
 	else:
+		print("Hide interact label")
 		%InteractLabel.hide()
 	move_and_slide()

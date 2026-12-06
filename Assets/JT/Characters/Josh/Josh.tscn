@@ -215,3 +215,4 @@ shape = SubResource("CapsuleShape2D_y32ld")
 unique_name_in_owner = true
 target_position = Vector2(21, 7)
 collision_mask = 2
+hit_from_inside = true

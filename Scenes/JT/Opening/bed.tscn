@@ -32,7 +32,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c7x77"]
-size = Vector2(52, 25.333332)
+size = Vector2(52, 32)
 
 [node name="Bed" type="AnimatedSprite2D" unique_id=651947066]
 texture_filter = 1
@@ -46,5 +46,5 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bed" unique_id=1784494568]
-position = Vector2(2, 19.333334)
+position = Vector2(2, 16)
 shape = SubResource("RectangleShape2D_c7x77")

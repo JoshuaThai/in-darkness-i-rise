@@ -74,3 +74,25 @@ visible = false
 
 [node name="InteractLabel" parent="." unique_id=2058071157 instance=ExtResource("9_n173p")]
 unique_name_in_owner = true
+
+[node name="TutorialLabel" type="CanvasLayer" parent="." unique_id=2117906230]
+unique_name_in_owner = true
+visible = false
+
+[node name="MarginContainer" type="PanelContainer" parent="TutorialLabel" unique_id=818866251]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -478.5
+offset_top = -166.0
+offset_right = 478.5
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="TutorialLabel/MarginContainer" unique_id=1510061052]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Move Around By Click W and A."
