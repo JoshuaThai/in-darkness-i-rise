@@ -33,19 +33,15 @@ func play_idle():
 
 func get_input(delta):
 	if sitting: return
-	var input_direction = Input.get_axis("Backward", "Forward")
+	var input_direction = Input.get_axis("move_left", "move_right")
 	print("Input Direction: ", input_direction)
 #	Change the direction that the character is facing.
 	if input_direction < 0:
 		look_left()
 		%Josh.play("Walking")
-		if owner.tutorialDialogueIndex == 0:
-			owner.resume_tutorial()
 	elif input_direction > 0: 
 		look_right()
 		%Josh.play("Walking")
-		if owner.tutorialDialogueIndex == 0:
-			owner.resume_tutorial()
 	else:
 		%Josh.play("Idle")
 		
@@ -59,29 +55,28 @@ func _input(event: InputEvent):
 	#if not raycast.is_colliding():
 		#%InteractLabel.hide()
 	raycast.force_raycast_update()
-	if raycast.is_colliding() and (not sitting and owner.tutorialDialogueIndex >= 1):
+	if raycast.is_colliding() and not sitting:
 		var collidingObject = raycast.get_collider()
 #		Will eventually all objects into a group to reduce
 # hard-coding.
-		#if collidingObject.name == "Computer":
-			#%InteractLabel.show()
-			#%InteractLabel.set_label("Interact With " + collidingObject.name)
+		if collidingObject.name == "Shadower":
+			%InteractLabel.show()
+			%InteractLabel.set_label("Interact With " + collidingObject.name)
+			if owner.tutorialDialogueIndex == 0:
+				owner.resume_tutorial()
 		#for object in collidingObjects:
-		if event.is_action_pressed("Interact"):
-			collidingObject.get_parent().interact_with_object()
-			if owner.tutorialDialogueIndex == 1:
-				owner.resume_tutorial()
-			if collidingObject.name == "Bed" and owner.tutorialDialogueIndex == 2:
-				owner.resume_tutorial()
-				to_next_level()
+		if event.is_action_pressed("interact"):
+			collidingObject.interact_with_object()
+			to_next_level()
+			
 		last_collider = collidingObject
 		
 func to_next_level():
-	%TutorialLabel.hide()
+	%Subtitles.hide()
 	var tween = get_tree().create_tween()
 	tween.tween_property(fadeScreen, "color:a", 1.0, 3.0)
 	await tween.finished
-	get_tree().change_scene_to_file("res://Scenes/JT/Opening/level_1.tscn")
+	get_tree().change_scene_to_file("res://Scenes/MainMenu/main_menu.tscn")
 		
 			
 func _physics_process(delta):

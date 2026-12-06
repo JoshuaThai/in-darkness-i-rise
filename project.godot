@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="In_Darkness_I_Rise"
-run/main_scene="uid://0ln2287d2ynf"
+run/main_scene="uid://bguwnxkuf22it"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 

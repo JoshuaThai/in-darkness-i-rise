@@ -1,7 +1,18 @@
 extends Control
 
-var tutorialDialogueIndex = 0
+var tutorialDialogue: Array = [
+	"Find the Shadower!",
+	"Attack him by pressing 'E'."
+]
+var tutorialDialogueIndex = -1
+
+func _ready():
+	resume_tutorial()
 
 
 func resume_tutorial():
-	pass
+	tutorialDialogueIndex += 1
+	if tutorialDialogueIndex >= len(tutorialDialogue): return
+	%Subtitles.show()
+	%Subtitles.play_subtitles(tutorialDialogue[tutorialDialogueIndex])
+	

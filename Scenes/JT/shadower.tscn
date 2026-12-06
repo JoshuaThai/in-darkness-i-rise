@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bhaicc7yq0o1g"]
 
+[ext_resource type="Script" uid="uid://b04jilkf85hmt" path="res://Scripts/JT/shadower.gd" id="1_kwtik"]
 [ext_resource type="Texture2D" uid="uid://dnjmq8u63v5r1" path="res://Assets/JT/Enemies/Shadower-Idle.png" id="1_vl272"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kwtik"]
@@ -42,7 +43,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Idle",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vl272"]
@@ -50,11 +51,16 @@ size = Vector2(31, 49)
 
 [node name="Shadower" type="CharacterBody2D" unique_id=560711935]
 texture_filter = 1
+scale = Vector2(2, 2)
+collision_layer = 3
+script = ExtResource("1_kwtik")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=355357526]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_s7wfv")
 animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.12951408
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2141806823]
 position = Vector2(0.5, 1.5)

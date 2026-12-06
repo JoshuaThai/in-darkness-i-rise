@@ -33,7 +33,7 @@ func play_idle():
 
 func get_input(delta):
 	if sitting: return
-	var input_direction = Input.get_axis("Backward", "Forward")
+	var input_direction = Input.get_axis("move_left", "move_right")
 	print("Input Direction: ", input_direction)
 #	Change the direction that the character is facing.
 	if input_direction < 0:
@@ -67,7 +67,7 @@ func _input(event: InputEvent):
 			#%InteractLabel.show()
 			#%InteractLabel.set_label("Interact With " + collidingObject.name)
 		#for object in collidingObjects:
-		if event.is_action_pressed("Interact"):
+		if event.is_action_pressed("interact"):
 			collidingObject.get_parent().interact_with_object()
 			if owner.tutorialDialogueIndex == 1:
 				owner.resume_tutorial()
