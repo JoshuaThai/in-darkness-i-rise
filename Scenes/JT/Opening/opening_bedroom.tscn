@@ -96,3 +96,14 @@ grow_vertical = 0
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Move Around By Click W and A."
+
+[node name="FadeScreenCanvas" type="CanvasLayer" parent="." unique_id=1437645955]
+
+[node name="FadeScreen" type="ColorRect" parent="FadeScreenCanvas" unique_id=1534959400]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)

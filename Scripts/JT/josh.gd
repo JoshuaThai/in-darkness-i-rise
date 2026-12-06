@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var gravity: float = 980.0
 
 @onready var raycast = %RayCast2D
+@onready var fadeScreen = %FadeScreen
 
 var sitting = false
 var inTutorial = true
@@ -68,9 +69,20 @@ func _input(event: InputEvent):
 		#for object in collidingObjects:
 		if event.is_action_pressed("Interact"):
 			collidingObject.get_parent().interact_with_object()
-			if owner.tutorialDialogueIndex == 2:
+			if owner.tutorialDialogueIndex == 1:
 				owner.resume_tutorial()
+			if collidingObject.name == "Bed" and owner.tutorialDialogueIndex == 2:
+				owner.resume_tutorial()
+				to_next_level()
 		last_collider = collidingObject
+		
+func to_next_level():
+	%TutorialLabel.hide()
+	var tween = get_tree().create_tween()
+	tween.tween_property(fadeScreen, "color:a", 1.0, 3.0)
+	await tween.finished
+	get_tree().change_scene_to_file("res://Scenes/JT/Opening/level_1.tscn")
+		
 			
 func _physics_process(delta):
 	get_input(delta)

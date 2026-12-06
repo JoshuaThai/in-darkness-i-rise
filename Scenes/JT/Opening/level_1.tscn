@@ -1,9 +1,27 @@
 [gd_scene format=3 uid="uid://0ln2287d2ynf"]
 
-[node name="Level1" type="Control" unique_id=962163751]
+[ext_resource type="Texture2D" uid="uid://bac1qeby0qxw4" path="res://Scenes/JT/Backgrounds/level-1.png" id="1_8oert"]
+[ext_resource type="Script" uid="uid://cdl00wg11irs5" path="res://Scripts/JT/level_1.gd" id="1_ljodq"]
+[ext_resource type="PackedScene" uid="uid://kpjaakyyue0b" path="res://Assets/JT/Characters/Josh/Josh_Level1.tscn" id="2_lmsy2"]
+
+[node name="Level1" type="Control" unique_id=1485251186]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+script = ExtResource("1_ljodq")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=941567406]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_8oert")
+
+[node name="CharacterBody2D" parent="." unique_id=693839287 instance=ExtResource("2_lmsy2")]
+position = Vector2(448, 2373)
+floor_max_angle = 1.3089969
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=75775387]
+position = Vector2(0, 2443)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground" unique_id=1737159189]
+polygon = PackedVector2Array(14, 0, 424, -3, 733, -7, 1020, -11, 1213, -73, 1266, -102, 1298, -127, 1347, -189, 1380, -243, 1411, -309, 1440, -368, 1470, -430, 1499, -453, 1529, -460, 1552, -453, 1565, -442, 1591, -449, 1606, -462, 1630, -467, 1654, -449, 1674, -451, 1688, -458, 1724, -462, 1740, -457, 1753, -447, 1777, -440, 1811, -435, 1843, -428, 1892, -427, 1439, 57, 910, 196)
