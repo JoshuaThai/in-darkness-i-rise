@@ -35,6 +35,7 @@ func play_opening_scene():
 	
 	%Josh.stand_up()
 	resume_tutorial()
+		
 	
 func play_opening_dialogues1():
 	%Subtitles.show()
@@ -45,6 +46,7 @@ func play_opening_dialogues1():
 	
 func resume_tutorial():
 	tutorialDialogueIndex += 1
+	if tutorialDialogueIndex >= len(tutorialDialogue): return
 	%Subtitles.show()
 	%Subtitles.play_subtitles(tutorialDialogue[tutorialDialogueIndex])
 	

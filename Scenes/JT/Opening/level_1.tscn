@@ -1,9 +1,65 @@
 [gd_scene format=3 uid="uid://0ln2287d2ynf"]
 
-[node name="Level1" type="Control" unique_id=962163751]
+[ext_resource type="Texture2D" uid="uid://bac1qeby0qxw4" path="res://Scenes/JT/Backgrounds/level-1.png" id="1_8oert"]
+[ext_resource type="Script" uid="uid://cdl00wg11irs5" path="res://Scripts/JT/level_1.gd" id="1_ljodq"]
+[ext_resource type="PackedScene" uid="uid://kpjaakyyue0b" path="res://Assets/JT/Characters/Josh/Josh_Level1.tscn" id="2_lmsy2"]
+[ext_resource type="PackedScene" uid="uid://d2ml0lhvpe6oe" path="res://Scenes/JT/subtitles.tscn" id="4_yp56q"]
+[ext_resource type="PackedScene" uid="uid://bhaicc7yq0o1g" path="res://Scenes/JT/shadower.tscn" id="5_rdogq"]
+[ext_resource type="PackedScene" uid="uid://cm01djp4bai0c" path="res://Scenes/JT/Opening/interact_label.tscn" id="6_c8ncj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c8ncj"]
+size = Vector2(20, 200)
+
+[node name="Level1" type="Control" unique_id=1485251186]
 layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ljodq")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=941567406]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_8oert")
+
+[node name="Josh" parent="." unique_id=693839287 instance=ExtResource("2_lmsy2")]
+position = Vector2(516, 2373)
+floor_max_angle = 1.3089969
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=75775387]
+position = Vector2(0, 2443)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground" unique_id=1737159189]
+polygon = PackedVector2Array(14, 0, 424, -3, 733, -7, 1020, -11, 1213, -73, 1266, -102, 1298, -127, 1347, -189, 1380, -243, 1411, -309, 1440, -368, 1470, -430, 1499, -453, 1529, -460, 1552, -453, 1565, -442, 1591, -449, 1606, -462, 1630, -467, 1654, -449, 1674, -451, 1688, -458, 1724, -462, 1740, -457, 1753, -447, 1777, -440, 1811, -435, 1843, -428, 1892, -427, 1439, 57, 910, 196)
+
+[node name="Subtitles" parent="." unique_id=506297474 instance=ExtResource("4_yp56q")]
+unique_name_in_owner = true
+
+[node name="Shadower" parent="." unique_id=560711935 instance=ExtResource("5_rdogq")]
+position = Vector2(1857, 1971)
+
+[node name="InteractLabel" parent="." unique_id=2058071157 instance=ExtResource("6_c8ncj")]
+unique_name_in_owner = true
+
+[node name="FadeScreenCanvas" type="CanvasLayer" parent="." unique_id=620580192]
+
+[node name="FadeScreen" type="ColorRect" parent="FadeScreenCanvas" unique_id=462181227]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Border" type="StaticBody2D" parent="." unique_id=931210990]
+position = Vector2(1902, 1924)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border" unique_id=377095609]
+shape = SubResource("RectangleShape2D_c8ncj")
+
+[node name="Border2" type="StaticBody2D" parent="." unique_id=1832038184]
+position = Vector2(455, 2344)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border2" unique_id=1241952281]
+shape = SubResource("RectangleShape2D_c8ncj")
