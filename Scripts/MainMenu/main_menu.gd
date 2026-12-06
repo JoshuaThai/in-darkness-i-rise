@@ -23,6 +23,7 @@ extends Control
 
 const INTRO_ANIMATION: StringName = &"menu_intro"
 const FS_OPENING_SCENE: String = "res://Scenes/FS/Opening/opening_intro.tscn"
+const JT_OPENING_SCENE: String = "res://Scenes/JT/Opening/opening_bedroom.tscn"
 
 var intro_playing: bool = true
 var story_return_button: Button
@@ -191,13 +192,18 @@ func _on_story_selected(story_id: StringName, selection_mode: StringName, overwr
 
 
 func load_story_scene(story_id: String) -> void:
-	if story_id != "fs":
-		return
+	#if story_id != "fs":
+		#return
+	if story_id == "fs":
+		var error: Error = get_tree().change_scene_to_file(FS_OPENING_SCENE)
 
-	var error: Error = get_tree().change_scene_to_file(FS_OPENING_SCENE)
+		if error != OK:
+			push_error("Unable to load Story 1: " + error_string(error))
+	if story_id == "jt":
+		var error: Error = get_tree().change_scene_to_file(JT_OPENING_SCENE)
 
-	if error != OK:
-		push_error("Unable to load Story 1: " + error_string(error))
+		if error != OK:
+			push_error("Unable to load Story 2: " + error_string(error))
 
 
 #endregion
