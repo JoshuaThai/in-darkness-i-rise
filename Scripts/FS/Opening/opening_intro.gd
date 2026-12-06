@@ -3,6 +3,7 @@ extends Control
 signal opening_finished
 
 const BEDROOM_SCENE: PackedScene = preload("res://Scenes/FS/Opening/bedroom_pov.tscn")
+const LEVEL_01_SCENE: String = "res://Scenes/FS/Levels/level_01.tscn"
 
 @onready var shot_container: Control = $ShotContainer
 @onready var coming_home: Control = $ShotContainer/ComingHome
@@ -94,12 +95,17 @@ func play_bedroom() -> void:
 	
 	await fade_screen(0.0, 0.6)
 	await bedroom.opening_finished
-	
+
 	fade_overlay.modulate.a = 1.0
-	
-	# Level 01 will begin here once the gameplay scene is ready.
+
 	print("Story 1 opening completed.")
 	opening_finished.emit()
+
+	# The dream world begins once the bedroom sequence finishes.
+	var error: Error = get_tree().change_scene_to_file(LEVEL_01_SCENE)
+
+	if error != OK:
+		push_error("Unable to load Level 01: " + error_string(error))
 
 #endregion
 

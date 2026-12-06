@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://b8eyu0fnhbpea" path="res://Scenes/FS/Characters/freddie.tscn" id="1_7l50s"]
 [ext_resource type="Script" uid="uid://ngej6wmqq2nc" path="res://Scripts/FS/Levels/level_01.gd" id="1_84g2k"]
+[ext_resource type="Texture2D" uid="uid://f2orwtorxr0l" path="res://Assets/FS/Environments/DreamWorld/Level01/level_01_background.png" id="2_wu7rq"]
+[ext_resource type="Texture2D" uid="uid://b6w0oy76fj1o4" path="res://Assets/FS/Environments/DreamWorld/Level01/level_01_terrain.png" id="3_0oxyg"]
+[ext_resource type="FontFile" uid="uid://c3wboowdmxjqi" path="res://Assets/Shared/Fonts/EBGaramond-Medium.ttf" id="5_wwn2u"]
+[ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="6_ubunq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7l50s"]
 size = Vector2(760, 230)
@@ -9,15 +13,37 @@ size = Vector2(760, 230)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_84g2k"]
 size = Vector2(1040, 290)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0oxyg"]
+size = Vector2(60, 2400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wwn2u"]
+size = Vector2(160, 700)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ubunq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_egvkh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6utpm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qliwr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l35hu"]
+
 [node name="Level01" type="Node2D" unique_id=1307703301]
 texture_filter = 1
 script = ExtResource("1_84g2k")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1755291702]
-offset_right = 1920.0
-offset_bottom = 1080.0
-mouse_filter = 2
-color = Color(0.52156866, 0.52156866, 0.52156866, 1)
+[node name="Background" type="Sprite2D" parent="." unique_id=138592641]
+z_index = -10
+scale = Vector2(3, 3)
+texture = ExtResource("2_wu7rq")
+centered = false
+
+[node name="TerrainArtwork" type="Sprite2D" parent="." unique_id=484937956]
+z_index = -1
+scale = Vector2(3, 3)
+texture = ExtResource("3_0oxyg")
+centered = false
 
 [node name="Terrain" type="Node2D" parent="." unique_id=1354922548]
 
@@ -54,3 +80,131 @@ position = Vector2(300, 850)
 
 [node name="Freddie" parent="." unique_id=1295068014 instance=ExtResource("1_7l50s")]
 position = Vector2(300, 850)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=726559243]
+position = Vector2(-30, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=41940491]
+shape = SubResource("RectangleShape2D_0oxyg")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=53498189]
+position = Vector2(1950, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1891887657]
+shape = SubResource("RectangleShape2D_0oxyg")
+
+[node name="DemoEndTrigger" type="Area2D" parent="." unique_id=1182239153]
+position = Vector2(1800, 500)
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DemoEndTrigger" unique_id=970491087]
+shape = SubResource("RectangleShape2D_wwn2u")
+
+[node name="CinematicUI" type="CanvasLayer" parent="." unique_id=586397018]
+layer = 10
+
+[node name="FadeOverlay" type="ColorRect" parent="CinematicUI" unique_id=976095177]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DemoEnd" type="Control" parent="CinematicUI" unique_id=1802267586]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="CinematicUI/DemoEnd" unique_id=556952719]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 250.0
+offset_right = 1660.0
+offset_bottom = 830.0
+mouse_filter = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="GameTitle" type="Label" parent="CinematicUI/DemoEnd/Content" unique_id=1798975693]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6509804, 0.67058825, 0.6392157, 1)
+theme_override_fonts/font = ExtResource("5_wwn2u")
+theme_override_font_sizes/font_size = 34
+text = "IN DARKNESS, I RISE"
+horizontal_alignment = 1
+
+[node name="Heading" type="Label" parent="CinematicUI/DemoEnd/Content" unique_id=368834825]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8901961, 0.9019608, 0.87058824, 1)
+theme_override_fonts/font = ExtResource("5_wwn2u")
+theme_override_font_sizes/font_size = 66
+text = "Thank you for playing the demo."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Message" type="Label" parent="CinematicUI/DemoEnd/Content" unique_id=1994715908]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7607843, 0.78039217, 0.7490196, 1)
+theme_override_fonts/font = ExtResource("6_ubunq")
+theme_override_font_sizes/font_size = 36
+text = "Freddie's journey has only just begun.
+We'll be releasing updates throughout development.
+Follow our itch.io page to stay tuned!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Release" type="Label" parent="CinematicUI/DemoEnd/Content" unique_id=1526337227]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.6901961, 0.6509804, 1)
+theme_override_fonts/font = ExtResource("6_ubunq")
+theme_override_font_sizes/font_size = 32
+text = "Full version planned for March 2027"
+horizontal_alignment = 1
+
+[node name="ReturnButton" type="Button" parent="CinematicUI/DemoEnd/Content" unique_id=1545697348]
+custom_minimum_size = Vector2(600, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.77254903, 0.7882353, 0.7607843, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.8509804, 0.87058824, 0.83137256, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.46666667, 0.46666667, 0.46666667, 1)
+theme_override_fonts/font = ExtResource("5_wwn2u")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ubunq")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_egvkh")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6utpm")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_qliwr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_l35hu")
+text = "Return to Main Menu"
+flat = true
+
+[node name="Studio" type="Label" parent="CinematicUI/DemoEnd" unique_id=2034535802]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -55.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.52156866, 0.54901963, 0.50980395, 1)
+theme_override_fonts/font = ExtResource("6_ubunq")
+theme_override_font_sizes/font_size = 26
+text = "UNDEAD SIGNAL STUDIOS"
+horizontal_alignment = 1
+vertical_alignment = 1
