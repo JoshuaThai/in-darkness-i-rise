@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b8eyu0fnhbpea"]
+
+[ext_resource type="Texture2D" uid="uid://cvuo00wh63ry1" path="res://Assets/FS/Characters/Freddie/freddie_idle.png" id="1_mlik1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e8asy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mlik1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mlik1"]
+size = Vector2(54, 168)
+
+[node name="Freddie" type="CharacterBody2D" unique_id=1295068014]
+texture_filter = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=546859017]
+position = Vector2(0, -84)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_e8asy")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1910240530]
+position = Vector2(0, -84)
+shape = SubResource("RectangleShape2D_mlik1")
