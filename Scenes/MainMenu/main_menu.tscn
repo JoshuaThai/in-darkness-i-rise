@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://c8pgu4dn2plx2" path="res://Scenes/MainMenu/story_selection.tscn" id="14_6c6cs"]
 [ext_resource type="PackedScene" uid="uid://dolweyfuhkj87" path="res://Scenes/Shared/settings_menu.tscn" id="15_fo6ee"]
 [ext_resource type="PackedScene" uid="uid://caoriyepq8pq3" path="res://Scenes/MainMenu/credits_menu.tscn" id="16_nqd6t"]
+[ext_resource type="PackedScene" uid="uid://cj28dqgphnn0m" path="res://Scenes/Shared/fade_overlay.tscn" id="17_43m2q"]
 
 [sub_resource type="Gradient" id="Gradient_agesy"]
 offsets = PackedFloat32Array(0, 0.25, 0.5, 0.8, 1)
@@ -550,3 +551,5 @@ autoplay = &"fog_breathe"
 
 [node name="IntroAnimationPlayer" type="AnimationPlayer" parent="." unique_id=719983907]
 libraries/ = SubResource("AnimationLibrary_agesy")
+
+[node name="FadeOverlay" parent="." unique_id=700747801 instance=ExtResource("17_43m2q")]

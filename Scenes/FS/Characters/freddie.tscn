@@ -1,13 +1,66 @@
 [gd_scene format=3 uid="uid://b8eyu0fnhbpea"]
 
 [ext_resource type="Script" uid="uid://d7qss5y5w2to" path="res://Scripts/FS/Characters/freddie.gd" id="1_ijt12"]
-[ext_resource type="Texture2D" uid="uid://cvuo00wh63ry1" path="res://Assets/FS/Characters/Freddie/freddie_idle.png" id="1_mlik1"]
+[ext_resource type="Texture2D" uid="uid://g0qnqw5csels" path="res://Assets/FS/Characters/Freddie/Animations/freddie_idle_ss.png" id="2_ijt12"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0157"]
+atlas = ExtResource("2_ijt12")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2tmt6"]
+atlas = ExtResource("2_ijt12")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcvrf"]
+atlas = ExtResource("2_ijt12")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nptwb"]
+atlas = ExtResource("2_ijt12")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hu70"]
+atlas = ExtResource("2_ijt12")
+region = Rect2(192, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hk23m"]
+atlas = ExtResource("2_ijt12")
+region = Rect2(240, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkjul"]
+atlas = ExtResource("2_ijt12")
+region = Rect2(288, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oeqkf"]
+atlas = ExtResource("2_ijt12")
+region = Rect2(336, 0, 48, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_e8asy"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_mlik1")
+"texture": SubResource("AtlasTexture_b0157")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2tmt6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcvrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nptwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hu70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hk23m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkjul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oeqkf")
 }],
 "loop": true,
 "name": &"idle",
@@ -22,7 +75,7 @@ texture_filter = 1
 script = ExtResource("1_ijt12")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=546859017]
-position = Vector2(0, -84)
+position = Vector2(-12, -84)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_e8asy")
 animation = &"idle"

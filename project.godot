@@ -11,8 +11,10 @@ config_version=5
 [application]
 
 config/name="In_Darkness_I_Rise"
-run/main_scene="uid://c7ug7n8r1drg1"
+run/main_scene="uid://cyi1sn4udel5s"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/show_image=false
 config/icon="res://icon.svg"
 
 [audio]
@@ -86,3 +88,4 @@ pause={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cj28dqgphnn0m"]
+
+[ext_resource type="Script" uid="uid://crqr5b0un7anx" path="res://Scripts/Shared/fade_overlay.gd" id="1_tl7aw"]
+
+[node name="FadeOverlay" type="CanvasLayer" unique_id=700747801]
+layer = 80
+script = ExtResource("1_tl7aw")

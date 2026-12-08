@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cyi1sn4udel5s"]
+
+[ext_resource type="Script" uid="uid://cr4yeqibytseh" path="res://Scripts/Shared/studio_intro.gd" id="1_4xu6x"]
+[ext_resource type="VideoStream" uid="uid://3h3v87k65irg" path="res://Assets/Shared/Cinematics/StudioIntro/uss_studio_intro.ogv" id="1_l7nvm"]
+[ext_resource type="PackedScene" uid="uid://c7ug7n8r1drg1" path="res://Scenes/MainMenu/main_menu.tscn" id="2_il7gw"]
+
+[node name="StudioIntro" type="Control" unique_id=255900653]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_4xu6x")
+main_menu_scene = ExtResource("2_il7gw")
+
+[node name="Background" type="ColorRect" parent="." unique_id=865711508]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VideoContainer" type="AspectRatioContainer" parent="." unique_id=1206302163]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.7778
+
+[node name="VideoPlayer" type="VideoStreamPlayer" parent="VideoContainer" unique_id=1335866909]
+layout_mode = 2
+mouse_filter = 2
+stream = ExtResource("1_l7nvm")
+expand = true
+buffering_msec = 1000
+bus = &"SFX"
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=1026598551]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

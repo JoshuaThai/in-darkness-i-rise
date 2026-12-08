@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b8eyu0fnhbpea" path="res://Scenes/FS/Characters/freddie.tscn" id="1_7l50s"]
 [ext_resource type="Script" uid="uid://ngej6wmqq2nc" path="res://Scripts/FS/Levels/level_01.gd" id="1_84g2k"]
+[ext_resource type="PackedScene" uid="uid://c7ug7n8r1drg1" path="res://Scenes/MainMenu/main_menu.tscn" id="2_6utpm"]
 [ext_resource type="Texture2D" uid="uid://f2orwtorxr0l" path="res://Assets/FS/Environments/DreamWorld/Level01/level_01_background.png" id="2_wu7rq"]
 [ext_resource type="Texture2D" uid="uid://b6w0oy76fj1o4" path="res://Assets/FS/Environments/DreamWorld/Level01/level_01_terrain.png" id="3_0oxyg"]
 [ext_resource type="FontFile" uid="uid://c3wboowdmxjqi" path="res://Assets/Shared/Fonts/EBGaramond-Medium.ttf" id="5_wwn2u"]
@@ -32,6 +33,7 @@ size = Vector2(160, 700)
 [node name="Level01" type="Node2D" unique_id=1307703301]
 texture_filter = 1
 script = ExtResource("1_84g2k")
+main_menu_scene = ExtResource("2_6utpm")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=138592641]
 z_index = -10

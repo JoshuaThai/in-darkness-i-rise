@@ -3,6 +3,7 @@ extends Node2D
 @export var fall_boundary: float = 1200.0
 @export var entrance_fade_duration: float = 1.2
 @export var ending_fade_duration: float = 1.0
+@export var main_menu_scene: PackedScene
 
 @onready var freddie: CharacterBody2D = $Freddie
 @onready var spawn_point: Marker2D = $SpawnPoint
@@ -88,13 +89,13 @@ func _on_demo_end_trigger_body_entered(body: Node2D) -> void:
 func return_to_main_menu() -> void:
 	return_button.disabled = true
 	
-	# Return to the startup scene configured in Project Settings.
-	var menu_path: String = str(ProjectSettings.get_setting("application/run/main_scene", ""))
+	if main_menu_scene == null:
+		push_error("Level01: Main menu scene has not been assigned.")
+		return_button.disabled = false
+		return_button.grab_focus()
+		return
 	
-	if menu_path.begins_with("uid://"):
-		menu_path = ResourceUID.get_id_path(ResourceUID.text_to_id(menu_path))
-	
-	var error: Error = get_tree().change_scene_to_file(menu_path)
+	var error: Error = get_tree().change_scene_to_packed(main_menu_scene)
 	
 	if error != OK:
 		push_error("Unable to return to the main menu: " + error_string(error))
