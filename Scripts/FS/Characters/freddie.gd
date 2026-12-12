@@ -1,14 +1,24 @@
 extends CharacterBody2D
 
-@export var movement_speed: float = 350.0
-@export var acceleration: float = 2200.0
-@export var deceleration: float = 2600.0
+@export var movement_speed: float = 250.0
+@export var running_speed: float = 500.0
+@export var acceleration: float = 2500.0
+@export var deceleration: float = 3000.0
 @export var jump_velocity: float = -650.0
 @export var gravity: float = 1700.0
 @export var maximum_fall_speed: float = 1200.0
 
 @export var sprite_horizontal_offset: float = 12.0
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+#region Initialization
+
+func _ready() -> void:
+	animated_sprite.play(&"idle")
+	animated_sprite.set_frame_and_progress(0, 0.0)
+
+#endregion
 
 
 #region Movement
@@ -19,6 +29,7 @@ func _physics_process(delta: float) -> void:
 	handle_jump()
 	
 	move_and_slide()
+	update_animation()
 
 
 func apply_gravity(delta: float) -> void:
@@ -28,13 +39,16 @@ func apply_gravity(delta: float) -> void:
 
 func handle_movement(delta: float) -> void:
 	var direction: float = Input.get_axis("move_left", "move_right")
+	var target_speed: float = movement_speed
 	
-	if not is_zero_approx(direction):
-		velocity.x = move_toward(velocity.x, direction * movement_speed, acceleration * delta)
+	if Input.is_action_pressed("sprint"):
+		target_speed = running_speed
+	
+	if direction != 0.0:
+		velocity.x = move_toward(velocity.x, direction * target_speed, acceleration * delta)
 		
+		# Keep the sprite aligned with the direction Fredd is facing.
 		animated_sprite.flip_h = direction < 0.0
-		
-		# Keep Fredd's body centered when changing direction.
 		animated_sprite.position.x = sprite_horizontal_offset if animated_sprite.flip_h else -sprite_horizontal_offset
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, deceleration * delta)
@@ -43,5 +57,26 @@ func handle_movement(delta: float) -> void:
 func handle_jump() -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
+
+#endregion
+
+
+#region Animation
+
+
+func update_animation() -> void:
+	var next_animation: StringName = &"idle"
+	var horizontal_speed: float = absf(get_real_velocity().x)
+	
+	if is_on_floor() and horizontal_speed > 5.0:
+		# Use the actual movement speed to determine the animation.
+		if horizontal_speed > movement_speed + 5.0:
+			next_animation = &"run"
+		else:
+			next_animation = &"walk"
+	
+	if animated_sprite.animation != next_animation or not animated_sprite.is_playing():
+		animated_sprite.play(next_animation)
+
 
 #endregion
