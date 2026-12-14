@@ -54,6 +54,12 @@ func respawn_player() -> void:
 	freddie.velocity = Vector2.ZERO
 	freddie.global_position = spawn_point.global_position
 
+	# Immediately reposition the camera after respawning.
+	var camera: Camera2D = freddie.get_node_or_null("Camera2D") as Camera2D
+
+	if camera != null:
+		camera.reset_smoothing()
+
 #endregion
 
 

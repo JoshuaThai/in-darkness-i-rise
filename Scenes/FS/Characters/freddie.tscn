@@ -2,8 +2,27 @@
 
 [ext_resource type="Script" uid="uid://d7qss5y5w2to" path="res://Scripts/FS/Characters/freddie.gd" id="1_ijt12"]
 [ext_resource type="Texture2D" uid="uid://g0qnqw5csels" path="res://Assets/FS/Characters/Freddie/Animations/freddie_idle_ss.png" id="2_ijt12"]
+[ext_resource type="Texture2D" uid="uid://cadcr1kkd2jcd" path="res://Assets/FS/Characters/Freddie/Animations/freddie_fall_ss.png" id="2_nptwb"]
 [ext_resource type="Texture2D" uid="uid://b7dp4yhtukyha" path="res://Assets/FS/Characters/Freddie/Animations/freddie_run_ss.png" id="3_2tmt6"]
 [ext_resource type="Texture2D" uid="uid://c6plvemjdpbr3" path="res://Assets/FS/Characters/Freddie/Animations/freddie_walk_ss.png" id="3_b0157"]
+[ext_resource type="Texture2D" uid="uid://bdjriieqt5f3i" path="res://Assets/FS/Characters/Freddie/Animations/freddie_jump_ss.png" id="3_pcvrf"]
+[ext_resource type="Texture2D" uid="uid://bxm0x8oqthke7" path="res://Assets/FS/Characters/Freddie/Animations/freddie_land_ss.png" id="5_3hu70"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8hha"]
+atlas = ExtResource("2_nptwb")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohknh"]
+atlas = ExtResource("2_nptwb")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85e21"]
+atlas = ExtResource("2_nptwb")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ar2s3"]
+atlas = ExtResource("2_nptwb")
+region = Rect2(144, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b0157"]
 atlas = ExtResource("2_ijt12")
@@ -36,6 +55,30 @@ region = Rect2(288, 0, 48, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_oeqkf"]
 atlas = ExtResource("2_ijt12")
 region = Rect2(336, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igxc2"]
+atlas = ExtResource("3_pcvrf")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xem4"]
+atlas = ExtResource("3_pcvrf")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0mw7"]
+atlas = ExtResource("3_pcvrf")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apxti"]
+atlas = ExtResource("5_3hu70")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ror1g"]
+atlas = ExtResource("5_3hu70")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqy1c"]
+atlas = ExtResource("5_3hu70")
+region = Rect2(96, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ctfxr"]
 atlas = ExtResource("3_2tmt6")
@@ -105,6 +148,23 @@ region = Rect2(336, 0, 48, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_c8hha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohknh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85e21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ar2s3")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_b0157")
 }, {
 "duration": 1.0,
@@ -131,6 +191,34 @@ animations = [{
 "loop": true,
 "name": &"idle",
 "speed": 6.0
+}, {
+"frames": [{
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_igxc2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xem4")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_m0mw7")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_apxti")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_ror1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cqy1c")
+}],
+"loop": false,
+"name": &"land",
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -202,7 +290,7 @@ script = ExtResource("1_ijt12")
 position = Vector2(-12, -84)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_e8asy")
-animation = &"run"
+animation = &"land"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1910240530]

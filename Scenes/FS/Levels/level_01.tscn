@@ -83,6 +83,16 @@ position = Vector2(300, 850)
 [node name="Freddie" parent="." unique_id=1295068014 instance=ExtResource("1_7l50s")]
 position = Vector2(300, 850)
 
+[node name="Camera2D" type="Camera2D" parent="Freddie" unique_id=1245462431]
+position = Vector2(0, -220)
+zoom = Vector2(1.5, 1.5)
+process_callback = 0
+limit_left = 0
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1080
+position_smoothing_enabled = true
+
 [node name="LeftWall" type="StaticBody2D" parent="." unique_id=726559243]
 position = Vector2(-30, 540)
 
@@ -100,10 +110,12 @@ position = Vector2(1800, 500)
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DemoEndTrigger" unique_id=970491087]
+position = Vector2(343, 49)
 shape = SubResource("RectangleShape2D_wwn2u")
 
 [node name="CinematicUI" type="CanvasLayer" parent="." unique_id=586397018]
 layer = 10
+visible = false
 
 [node name="FadeOverlay" type="ColorRect" parent="CinematicUI" unique_id=976095177]
 visible = false

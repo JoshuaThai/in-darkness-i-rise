@@ -10,7 +10,10 @@ extends CharacterBody2D
 
 @export var sprite_horizontal_offset: float = 12.0
 
+var was_airborne: bool = false
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 
 #region Initialization
 
@@ -63,13 +66,35 @@ func handle_jump() -> void:
 
 #region Animation
 
-
 func update_animation() -> void:
+	# Handle jumping and falling before grounded animations.
+	if not is_on_floor():
+		was_airborne = true
+		
+		if velocity.y < 0.0:
+			if animated_sprite.animation != &"jump":
+				animated_sprite.play(&"jump")
+		else:
+			if animated_sprite.animation != &"fall":
+				animated_sprite.play(&"fall")
+		
+		return
+	
+	# Play the landing animation when Fredd touches the ground.
+	if was_airborne:
+		was_airborne = false
+		animated_sprite.play(&"land")
+		return
+	
+	# Let the landing animation finish without locking movement.
+	if animated_sprite.animation == &"land" and animated_sprite.is_playing():
+		return
+	
 	var next_animation: StringName = &"idle"
 	var horizontal_speed: float = absf(get_real_velocity().x)
 	
-	if is_on_floor() and horizontal_speed > 5.0:
-		# Use the actual movement speed to determine the animation.
+	# Determine the grounded animation from Fredd's movement speed.
+	if horizontal_speed > 5.0:
 		if horizontal_speed > movement_speed + 5.0:
 			next_animation = &"run"
 		else:
@@ -77,6 +102,5 @@ func update_animation() -> void:
 	
 	if animated_sprite.animation != next_animation or not animated_sprite.is_playing():
 		animated_sprite.play(next_animation)
-
 
 #endregion
