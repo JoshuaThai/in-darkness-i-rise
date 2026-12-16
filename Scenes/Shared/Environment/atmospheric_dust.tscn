@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://d2mr3uxu3g7kk"]
+
+[ext_resource type="Texture2D" uid="uid://d247n1svq84ok" path="res://Assets/MainMenu/Images/dust_particle_01.png" id="1_wt680"]
+[ext_resource type="Texture2D" uid="uid://1jsyepy1r3px" path="res://Assets/MainMenu/Images/dust_particle_02.png" id="2_u8vdh"]
+[ext_resource type="Texture2D" uid="uid://drdl7w727y2fh" path="res://Assets/MainMenu/Images/dust_particle_03.png" id="3_0u8kg"]
+
+[sub_resource type="Gradient" id="Gradient_wt680"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="AtmosphericDust" type="Node2D" unique_id=2062471493]
+
+[node name="BackgroundDust" type="CPUParticles2D" parent="." unique_id=1552815850]
+z_index = -5
+texture_filter = 1
+amount = 180
+texture = ExtResource("1_wt680")
+lifetime = 22.0
+preprocess = 22.0
+randomness = 0.6
+lifetime_randomness = 0.15
+emission_shape = 3
+emission_rect_extents = Vector2(960, 810)
+direction = Vector2(0.2, 1)
+spread = 20.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+scale_amount_min = 0.03
+scale_amount_max = 0.05
+color = Color(1, 1, 1, 0.4)
+color_ramp = SubResource("Gradient_wt680")
+
+[node name="EnvironmentalDust" type="CPUParticles2D" parent="." unique_id=1748409219]
+z_index = 1
+texture_filter = 1
+amount = 220
+texture = ExtResource("2_u8vdh")
+lifetime = 18.0
+preprocess = 18.0
+randomness = 0.7
+lifetime_randomness = 0.15
+emission_shape = 3
+emission_rect_extents = Vector2(960, 810)
+direction = Vector2(0.25, 1)
+spread = 25.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 50.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+scale_amount_min = 0.04
+scale_amount_max = 0.08
+color = Color(1, 1, 1, 0.54901963)
+color_ramp = SubResource("Gradient_wt680")
+
+[node name="ForegroundDust" type="CPUParticles2D" parent="." unique_id=2084671513]
+z_index = 5
+texture_filter = 1
+amount = 40
+texture = ExtResource("3_0u8kg")
+lifetime = 16.0
+preprocess = 16.0
+randomness = 0.8
+lifetime_randomness = 0.15
+emission_shape = 3
+emission_rect_extents = Vector2(960, 810)
+direction = Vector2(0.3, 1)
+spread = 30.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 65.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+scale_amount_min = 0.09
+scale_amount_max = 0.14
+color = Color(1, 1, 1, 0.2509804)
+color_ramp = SubResource("Gradient_wt680")

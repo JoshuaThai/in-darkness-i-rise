@@ -11,6 +11,7 @@ extends Node2D
 @onready var fade_overlay: ColorRect = $CinematicUI/FadeOverlay
 @onready var demo_end: Control = $CinematicUI/DemoEnd
 @onready var return_button: Button = $CinematicUI/DemoEnd/Content/ReturnButton
+@onready var awakening_cinematic: AwakeningCinematic = $AwakeningCinematic
 
 var entering_level: bool = true
 var demo_finished: bool = false
@@ -34,11 +35,15 @@ func _ready() -> void:
 	return_button.focus_exited.connect(_on_return_button_focus_exited)
 	
 	await fade_screen(0.0, entrance_fade_duration)
-	
+
 	fade_overlay.hide()
+
+	# Play Freddie's introductory cinematic before
+	# allowing the player to begin exploring LIMBO.
+	await awakening_cinematic.play()
+
 	entering_level = false
 	freddie.set_physics_process(true)
-
 
 #region Player Respawning
 
