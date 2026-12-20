@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cp6sm3kq0gk6i"
-path="res://.godot/imported/josh-sitting-at-desk-ss.png-10308a6cb8021d6323bcc1957f19f6a5.ctex"
+uid="uid://bqicsexqp7e75"
+path="res://.godot/imported/joshua_idle_new-Sheet.png-6d86066e05ca5f2a981d8e40571b52d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/JT/Characters/Josh/josh-sitting-at-desk-ss.png"
-dest_files=["res://.godot/imported/josh-sitting-at-desk-ss.png-10308a6cb8021d6323bcc1957f19f6a5.ctex"]
+source_file="res://Assets/JT/Characters/Josh/joshua_idle_new-Sheet.png"
+dest_files=["res://.godot/imported/joshua_idle_new-Sheet.png-6d86066e05ca5f2a981d8e40571b52d6.ctex"]
 
 [params]
 

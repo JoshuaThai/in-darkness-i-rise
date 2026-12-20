@@ -1,41 +1,49 @@
 [gd_scene format=3 uid="uid://gppqfc17rrt1"]
 
 [ext_resource type="Script" uid="uid://d11ktmdnkejob" path="res://Scripts/JT/josh.gd" id="1_11gmw"]
-[ext_resource type="Texture2D" uid="uid://bopdu65e2ctc8" path="res://Assets/JT/Characters/Josh/josh-idle-ss.png" id="1_an6qn"]
-[ext_resource type="Texture2D" uid="uid://bo14rx5601u3c" path="res://Assets/JT/Characters/Josh/josh-walking-ss.png" id="1_lgdka"]
-[ext_resource type="Texture2D" uid="uid://cp6sm3kq0gk6i" path="res://Assets/JT/Characters/Josh/josh-sitting-at-desk-ss.png" id="2_y32ld"]
+[ext_resource type="Texture2D" uid="uid://bo14rx5601u3c" path="res://Assets/JT/Characters/Josh/Old Sprite Sheets/josh-walking-ss.png" id="1_lgdka"]
+[ext_resource type="Texture2D" uid="uid://bqicsexqp7e75" path="res://Assets/JT/Characters/Josh/joshua_idle_new-Sheet.png" id="2_11gmw"]
+[ext_resource type="Texture2D" uid="uid://cp6sm3kq0gk6i" path="res://Assets/JT/Characters/Josh/Old Sprite Sheets/josh-sitting-at-desk-ss.png" id="2_y32ld"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t2fap"]
-atlas = ExtResource("1_an6qn")
-region = Rect2(0, 0, 64, 64)
+atlas = ExtResource("2_11gmw")
+region = Rect2(0, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ohyia"]
-atlas = ExtResource("1_an6qn")
-region = Rect2(64, 0, 64, 64)
+atlas = ExtResource("2_11gmw")
+region = Rect2(48, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_um1m4"]
-atlas = ExtResource("1_an6qn")
-region = Rect2(128, 0, 64, 64)
+atlas = ExtResource("2_11gmw")
+region = Rect2(96, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3bxl"]
-atlas = ExtResource("1_an6qn")
-region = Rect2(192, 0, 64, 64)
+atlas = ExtResource("2_11gmw")
+region = Rect2(144, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_psiet"]
-atlas = ExtResource("1_an6qn")
-region = Rect2(256, 0, 64, 64)
+atlas = ExtResource("2_11gmw")
+region = Rect2(192, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_534n6"]
-atlas = ExtResource("1_an6qn")
-region = Rect2(320, 0, 64, 64)
+atlas = ExtResource("2_11gmw")
+region = Rect2(240, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fxkpq"]
-atlas = ExtResource("1_an6qn")
-region = Rect2(384, 0, 64, 64)
+atlas = ExtResource("2_11gmw")
+region = Rect2(288, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mhe4b"]
-atlas = ExtResource("1_an6qn")
-region = Rect2(448, 0, 64, 64)
+atlas = ExtResource("2_11gmw")
+region = Rect2(336, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5m3lg"]
+atlas = ExtResource("2_11gmw")
+region = Rect2(384, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k3ho5"]
+atlas = ExtResource("2_11gmw")
+region = Rect2(432, 0, 48, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k6ifl"]
 atlas = ExtResource("2_y32ld")
@@ -127,10 +135,16 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mhe4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5m3lg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k3ho5")
 }],
 "loop": true,
 "name": &"Idle",
-"speed": 8.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -202,7 +216,8 @@ script = ExtResource("1_11gmw")
 unique_name_in_owner = true
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_t2fap")
-animation = &"Sitting At Desk"
+animation = &"Idle"
+frame_progress = 0.91715413
 
 [node name="Camera2D" type="Camera2D" parent="Josh" unique_id=2084153761]
 zoom = Vector2(4, 4)

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bopdu65e2ctc8"
-path="res://.godot/imported/josh-idle-ss.png-65bc78b58436208d17a7f809358567dd.ctex"
+path="res://.godot/imported/josh-idle-ss.png-41a002679a00850045f0dae777c1e29c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/JT/Characters/Josh/josh-idle-ss.png"
-dest_files=["res://.godot/imported/josh-idle-ss.png-65bc78b58436208d17a7f809358567dd.ctex"]
+source_file="res://Assets/JT/Characters/Josh/Old Sprite Sheets/josh-idle-ss.png"
+dest_files=["res://.godot/imported/josh-idle-ss.png-41a002679a00850045f0dae777c1e29c.ctex"]
 
 [params]
 

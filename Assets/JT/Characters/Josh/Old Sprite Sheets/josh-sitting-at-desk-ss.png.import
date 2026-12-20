@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bo14rx5601u3c"
-path="res://.godot/imported/josh-walking-ss.png-3ad93c224c6027ed3932ecb81b397b8f.ctex"
+uid="uid://cp6sm3kq0gk6i"
+path="res://.godot/imported/josh-sitting-at-desk-ss.png-75e1d922c3319eabba3ea7e7f7c03be6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/JT/Characters/Josh/josh-walking-ss.png"
-dest_files=["res://.godot/imported/josh-walking-ss.png-3ad93c224c6027ed3932ecb81b397b8f.ctex"]
+source_file="res://Assets/JT/Characters/Josh/Old Sprite Sheets/josh-sitting-at-desk-ss.png"
+dest_files=["res://.godot/imported/josh-sitting-at-desk-ss.png-75e1d922c3319eabba3ea7e7f7c03be6.ctex"]
 
 [params]
 

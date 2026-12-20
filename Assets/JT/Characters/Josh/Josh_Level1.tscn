@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://kpjaakyyue0b"]
 
 [ext_resource type="Script" uid="uid://b77r778lfjqvo" path="res://Scripts/JT/josh_level_1.gd" id="1_bjh2e"]
-[ext_resource type="Texture2D" uid="uid://bopdu65e2ctc8" path="res://Assets/JT/Characters/Josh/josh-idle-ss.png" id="2_r8kob"]
-[ext_resource type="Texture2D" uid="uid://cp6sm3kq0gk6i" path="res://Assets/JT/Characters/Josh/josh-sitting-at-desk-ss.png" id="3_f8e8s"]
-[ext_resource type="Texture2D" uid="uid://bo14rx5601u3c" path="res://Assets/JT/Characters/Josh/josh-walking-ss.png" id="4_pav67"]
+[ext_resource type="Texture2D" uid="uid://bopdu65e2ctc8" path="res://Assets/JT/Characters/Josh/Old Sprite Sheets/josh-idle-ss.png" id="2_r8kob"]
+[ext_resource type="Texture2D" uid="uid://cp6sm3kq0gk6i" path="res://Assets/JT/Characters/Josh/Old Sprite Sheets/josh-sitting-at-desk-ss.png" id="3_f8e8s"]
+[ext_resource type="Texture2D" uid="uid://bo14rx5601u3c" path="res://Assets/JT/Characters/Josh/Old Sprite Sheets/josh-walking-ss.png" id="4_pav67"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t2fap"]
 atlas = ExtResource("2_r8kob")
