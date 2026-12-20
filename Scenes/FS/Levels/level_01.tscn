@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://b6w0oy76fj1o4" path="res://Assets/FS/Environments/DreamWorld/Level01/level_01_terrain.png" id="3_0oxyg"]
 [ext_resource type="FontFile" uid="uid://c3wboowdmxjqi" path="res://Assets/Shared/Fonts/EBGaramond-Medium.ttf" id="5_wwn2u"]
 [ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="6_ubunq"]
+[ext_resource type="PackedScene" uid="uid://d2mr3uxu3g7kk" path="res://Scenes/Shared/Environment/atmospheric_dust.tscn" id="8_egvkh"]
+[ext_resource type="PackedScene" uid="uid://dsmtm1j1ufr0a" path="res://Scenes/Shared/Cinematics/in_game_cinematics.tscn" id="9_l35hu"]
+[ext_resource type="Script" uid="uid://tm8b4qbc8lul" path="res://Scripts/FS/Cinematics/awakening_cinematic.gd.gd" id="10_qliwr"]
+[ext_resource type="AudioStream" uid="uid://k53pf7uth21i" path="res://Scripts/FS/Audio/Dialogue/freddie_dialogue_beep.wav" id="11_md3un"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7l50s"]
 size = Vector2(760, 230)
@@ -83,6 +87,16 @@ position = Vector2(300, 850)
 [node name="Freddie" parent="." unique_id=1295068014 instance=ExtResource("1_7l50s")]
 position = Vector2(300, 850)
 
+[node name="Camera2D" type="Camera2D" parent="Freddie" unique_id=1245462431]
+position = Vector2(0, -220)
+zoom = Vector2(1.5, 1.5)
+process_callback = 0
+limit_left = 0
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1080
+position_smoothing_enabled = true
+
 [node name="LeftWall" type="StaticBody2D" parent="." unique_id=726559243]
 position = Vector2(-30, 540)
 
@@ -100,6 +114,7 @@ position = Vector2(1800, 500)
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DemoEndTrigger" unique_id=970491087]
+position = Vector2(343, 49)
 shape = SubResource("RectangleShape2D_wwn2u")
 
 [node name="CinematicUI" type="CanvasLayer" parent="." unique_id=586397018]
@@ -210,3 +225,12 @@ theme_override_font_sizes/font_size = 26
 text = "UNDEAD SIGNAL STUDIOS"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AtmosphericDust" parent="." unique_id=2062471493 instance=ExtResource("8_egvkh")]
+position = Vector2(960, 270)
+
+[node name="InGameCinematics" parent="." unique_id=1924671678 instance=ExtResource("9_l35hu")]
+
+[node name="AwakeningCinematic" type="Node" parent="." unique_id=894581297]
+script = ExtResource("10_qliwr")
+voice_sound = ExtResource("11_md3un")

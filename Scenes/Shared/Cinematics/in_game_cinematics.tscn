@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://dsmtm1j1ufr0a"]
+
+[ext_resource type="Script" uid="uid://dn68py1jcyipb" path="res://Scripts/Shared/Cinematics/in_game_cinematics.gd" id="1_aejup"]
+[ext_resource type="FontFile" uid="uid://c3wboowdmxjqi" path="res://Assets/Shared/Fonts/EBGaramond-Medium.ttf" id="1_vmn38"]
+[ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="2_j67lj"]
+[ext_resource type="FontFile" uid="uid://dvd1ysm0fq7yg" path="res://Assets/Shared/Fonts/EBGaramond-Italic.ttf" id="3_aejup"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j67lj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aejup"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gjig6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_abpip"]
+
+[node name="InGameCinematics" type="CanvasLayer" unique_id=1924671678]
+layer = 9
+script = ExtResource("1_aejup")
+
+[node name="Interface" type="Control" parent="." unique_id=1736552217]
+texture_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="ColorRect" parent="Interface" unique_id=1414421696]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 120.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomBar" type="ColorRect" parent="Interface" unique_id=578067407]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DialogueContainer" type="Control" parent="Interface" unique_id=449680686]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -180.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="SpeakerLabel" type="Label" parent="Interface/DialogueContainer" unique_id=1284536742]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 240.0
+offset_top = 12.0
+offset_right = -240.0
+offset_bottom = 52.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.627451, 0.627451, 0.627451, 1)
+theme_override_fonts/font = ExtResource("1_vmn38")
+theme_override_font_sizes/font_size = 26
+text = "FREDDIE"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="DialogueLabel" type="RichTextLabel" parent="Interface/DialogueContainer" unique_id=1457742121]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 240.0
+offset_top = 49.0
+offset_right = -240.0
+offset_bottom = 143.0
+grow_horizontal = 2
+focus_mode = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/line_separation = 6
+theme_override_fonts/normal_font = ExtResource("2_j67lj")
+theme_override_fonts/bold_font = ExtResource("1_vmn38")
+theme_override_fonts/italics_font = ExtResource("3_aejup")
+theme_override_font_sizes/normal_font_size = 42
+theme_override_font_sizes/bold_font_size = 42
+theme_override_font_sizes/bold_italics_font_size = 42
+theme_override_font_sizes/italics_font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxEmpty_j67lj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_aejup")
+bbcode_enabled = true
+text = "[i]Where... am I?[/i]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueIndicator" type="Label" parent="Interface/DialogueContainer" unique_id=1730769840]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -42.0
+offset_right = -48.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+theme_override_fonts/font = ExtResource("2_j67lj")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gjig6")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_abpip")
+text = "Continue ›"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DialogueAudio" type="AudioStreamPlayer" parent="." unique_id=638996784]
+bus = &"SFX"

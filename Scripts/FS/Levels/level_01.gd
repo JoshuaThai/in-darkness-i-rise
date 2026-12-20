@@ -11,6 +11,7 @@ extends Node2D
 @onready var fade_overlay: ColorRect = $CinematicUI/FadeOverlay
 @onready var demo_end: Control = $CinematicUI/DemoEnd
 @onready var return_button: Button = $CinematicUI/DemoEnd/Content/ReturnButton
+@onready var awakening_cinematic: AwakeningCinematic = $AwakeningCinematic
 
 var entering_level: bool = true
 var demo_finished: bool = false
@@ -34,11 +35,15 @@ func _ready() -> void:
 	return_button.focus_exited.connect(_on_return_button_focus_exited)
 	
 	await fade_screen(0.0, entrance_fade_duration)
-	
+
 	fade_overlay.hide()
+
+	# Play Freddie's introductory cinematic before
+	# allowing the player to begin exploring LIMBO.
+	await awakening_cinematic.play()
+
 	entering_level = false
 	freddie.set_physics_process(true)
-
 
 #region Player Respawning
 
@@ -53,6 +58,12 @@ func _physics_process(_delta: float) -> void:
 func respawn_player() -> void:
 	freddie.velocity = Vector2.ZERO
 	freddie.global_position = spawn_point.global_position
+
+	# Immediately reposition the camera after respawning.
+	var camera: Camera2D = freddie.get_node_or_null("Camera2D") as Camera2D
+
+	if camera != null:
+		camera.reset_smoothing()
 
 #endregion
 
