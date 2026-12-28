@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://0kbamirrhig3"]
+
+[ext_resource type="Texture2D" uid="uid://fmvthmjfkx1d" path="res://Assets/BV/Characters/Wizard character.png" id="1_04fbs"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dxmbx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_04fbs")
+}],
+"loop": 1,
+"name": &"Neutral",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ry33"]
+size = Vector2(31, 54)
+
+[node name="Wizard" type="CharacterBody2D" unique_id=1820083837]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=847071254]
+position = Vector2(-24, -10)
+sprite_frames = SubResource("SpriteFrames_dxmbx")
+animation = &"Neutral"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=82747190]
+position = Vector2(-22.5, -6)
+shape = SubResource("RectangleShape2D_3ry33")
