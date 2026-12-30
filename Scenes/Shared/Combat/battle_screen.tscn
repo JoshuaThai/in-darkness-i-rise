@@ -1,0 +1,316 @@
+[gd_scene format=3 uid="uid://cf1nledqj88ke"]
+
+[ext_resource type="Script" uid="uid://b55xyvyscaraa" path="res://Scripts/Shared/Combat/battle_screen.gd" id="1_screen"]
+[ext_resource type="PackedScene" uid="uid://d1bj8gcnvf3v5" path="res://Scenes/Shared/Combat/shadow_wave_attack.tscn" id="2_5y0tk"]
+
+[node name="BattleScreen" type="Control" unique_id=1443451423]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_screen")
+
+[node name="OuterBackground" type="ColorRect" parent="." unique_id=862258260]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.015, 0.015, 0.015, 1)
+
+[node name="Design" type="Control" parent="." unique_id=528172245]
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Backdrop" type="TextureRect" parent="Design" unique_id=239251193]
+texture_filter = 1
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Stage" type="Node2D" parent="Design" unique_id=1850569937]
+texture_filter = 1
+
+[node name="PlayerAvatar" type="AnimatedSprite2D" parent="Design/Stage" unique_id=990571302]
+position = Vector2(576, 659)
+scale = Vector2(4, 4)
+
+[node name="EnemyAvatar" type="AnimatedSprite2D" parent="Design/Stage" unique_id=1742781382]
+position = Vector2(1348, 584)
+scale = Vector2(3, 3)
+flip_h = true
+
+[node name="ShadowWaveAttack" parent="Design/Stage" unique_id=1872809446 instance=ExtResource("2_5y0tk")]
+
+[node name="HUD" type="Control" parent="Design" unique_id=904807920]
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="PlayerName" type="Label" parent="Design/HUD" unique_id=1888081487]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 31.0
+offset_right = 654.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 49
+text = "Freddie"
+vertical_alignment = 1
+
+[node name="ResolveLabel" type="Label" parent="Design/HUD" unique_id=1148620005]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 99.0
+offset_right = 246.0
+offset_bottom = 134.0
+theme_override_font_sizes/font_size = 23
+text = "Resolve"
+vertical_alignment = 1
+
+[node name="ResolveValue" type="Label" parent="Design/HUD" unique_id=1691341276]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 99.0
+offset_right = 428.0
+offset_bottom = 134.0
+theme_override_font_sizes/font_size = 23
+text = "100 / 100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ResolveBar" type="ProgressBar" parent="Design/HUD" unique_id=396583281]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 137.0
+offset_right = 428.0
+offset_bottom = 149.0
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="PhaseLabel" type="Label" parent="Design/HUD" unique_id=1712926719]
+layout_mode = 0
+offset_left = 710.0
+offset_top = 42.0
+offset_right = 1210.0
+offset_bottom = 105.0
+theme_override_font_sizes/font_size = 44
+text = "Your turn"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyName" type="Label" parent="Design/HUD" unique_id=1783269746]
+layout_mode = 0
+offset_left = 1230.0
+offset_top = 31.0
+offset_right = 1835.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 49
+text = "Common Shadower"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="EnemyStrengthLabel" type="Label" parent="Design/HUD" unique_id=260151714]
+layout_mode = 0
+offset_left = 1535.0
+offset_top = 99.0
+offset_right = 1835.0
+offset_bottom = 134.0
+theme_override_font_sizes/font_size = 23
+text = "Strength"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="EnemyBar" type="ProgressBar" parent="Design/HUD" unique_id=188592538]
+layout_mode = 0
+offset_left = 1492.0
+offset_top = 137.0
+offset_right = 1835.0
+offset_bottom = 149.0
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="CommandPanel" type="Control" parent="Design/HUD" unique_id=991454813]
+anchors_preset = 0
+offset_top = 840.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Backing" type="ColorRect" parent="Design/HUD/CommandPanel" unique_id=463395018]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0.063, 0.063, 0.063, 0.97)
+
+[node name="Divider" type="ColorRect" parent="Design/HUD/CommandPanel" unique_id=1772951867]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 1.0
+offset_right = 1840.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.4, 0.4, 0.4, 1)
+
+[node name="Attack" type="Button" parent="Design/HUD/CommandPanel" unique_id=569051070]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 25.0
+offset_right = 512.0
+offset_bottom = 133.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = "Attack"
+
+[node name="Abilities" type="Button" parent="Design/HUD/CommandPanel" unique_id=2013577974]
+layout_mode = 0
+offset_left = 522.0
+offset_top = 25.0
+offset_right = 952.0
+offset_bottom = 133.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = "Abilities"
+
+[node name="Guard" type="Button" parent="Design/HUD/CommandPanel" unique_id=23055588]
+layout_mode = 0
+offset_left = 962.0
+offset_top = 25.0
+offset_right = 1392.0
+offset_bottom = 133.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = "Guard"
+
+[node name="Retreat" type="Button" parent="Design/HUD/CommandPanel" unique_id=608991527]
+layout_mode = 0
+offset_left = 1402.0
+offset_top = 25.0
+offset_right = 1832.0
+offset_bottom = 133.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = "Retreat"
+
+[node name="AttackSubtitle" type="Label" parent="Design/HUD/CommandPanel" unique_id=1623684610]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 94.0
+offset_right = 512.0
+offset_bottom = 124.0
+theme_override_font_sizes/font_size = 20
+text = "Unarmed"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AbilitiesSubtitle" type="Label" parent="Design/HUD/CommandPanel" unique_id=407455876]
+layout_mode = 0
+offset_left = 522.0
+offset_top = 94.0
+offset_right = 952.0
+offset_bottom = 124.0
+theme_override_font_sizes/font_size = 20
+text = "Locked"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectionMarker" type="Label" parent="Design/HUD/CommandPanel" unique_id=1203084150]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 62.0
+offset_right = 134.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 19
+text = "◆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Design/HUD/CommandPanel" unique_id=922269734]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 156.0
+offset_right = 1184.0
+offset_bottom = 222.0
+theme_override_font_sizes/font_size = 30
+text = "Attempt a weak punch."
+vertical_alignment = 1
+
+[node name="Controls" type="Label" parent="Design/HUD/CommandPanel" unique_id=1683085095]
+layout_mode = 0
+offset_left = 1260.0
+offset_top = 164.0
+offset_right = 1835.0
+offset_bottom = 212.0
+theme_override_font_sizes/font_size = 23
+text = "←  →  Select     E  Confirm"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DefendPanel" type="Control" parent="Design/HUD" unique_id=1654677385]
+visible = false
+anchors_preset = 0
+offset_top = 892.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Backing" type="ColorRect" parent="Design/HUD/DefendPanel" unique_id=48989962]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 188.0
+mouse_filter = 2
+color = Color(0.063, 0.063, 0.063, 0.97)
+
+[node name="Divider" type="ColorRect" parent="Design/HUD/DefendPanel" unique_id=264000067]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 1.0
+offset_right = 1840.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.4, 0.4, 0.4, 1)
+
+[node name="Title" type="Label" parent="Design/HUD/DefendPanel" unique_id=219875058]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 24.0
+offset_right = 1520.0
+offset_bottom = 79.0
+theme_override_font_sizes/font_size = 38
+text = "Enemy attack phase"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="Label" parent="Design/HUD/DefendPanel" unique_id=1419287365]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 82.0
+offset_right = 1570.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 25
+text = "Movement and attacks will be added next"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PhaseProgress" type="ProgressBar" parent="Design/HUD/DefendPanel" unique_id=433405283]
+layout_mode = 0
+offset_left = 755.0
+offset_top = 140.0
+offset_right = 1165.0
+offset_bottom = 148.0
+mouse_filter = 2
+value = 100.0
+show_percentage = false

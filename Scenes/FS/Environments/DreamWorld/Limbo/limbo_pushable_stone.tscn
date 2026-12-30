@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://6keee14y14dg"]
+
+[ext_resource type="Script" uid="uid://dn878nnj0cwmw" path="res://Scripts/Shared/Environment/Interactables/pushable_block.gd" id="1_bc6qc"]
+[ext_resource type="Texture2D" uid="uid://b5udkfu3m22h0" path="res://Assets/FS/Environments/DreamWorld/Limbo/Interactables/limbo_pushable_stone.png" id="2_m36sr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iturm"]
+size = Vector2(96, 72)
+
+[node name="PushableStone" type="CharacterBody2D" unique_id=128907165]
+script = ExtResource("1_bc6qc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1804482643]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_iturm")
+
+[node name="StoneVisual" type="Sprite2D" parent="." unique_id=481465389]
+texture_filter = 1
+position = Vector2(-48, -72)
+scale = Vector2(3, 3)
+texture = ExtResource("2_m36sr")
+centered = false

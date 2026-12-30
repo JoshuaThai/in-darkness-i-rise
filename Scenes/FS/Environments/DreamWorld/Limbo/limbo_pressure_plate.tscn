@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://j10ka05inorq"]
+
+[ext_resource type="Script" uid="uid://rlvvj5vdqsw" path="res://Scripts/Shared/Environment/Interactables/pressure_plate.gd" id="1_uhlm2"]
+[ext_resource type="Texture2D" uid="uid://d1hxggymjlids" path="res://Assets/FS/Environments/DreamWorld/Limbo/Interactables/limbo_pressure_plates_ss.png" id="2_lj1o3"]
+[ext_resource type="AudioStream" uid="uid://kg5ip2csdcxp" path="res://Assets/FS/Audio/SFX/Environment/Limbo/limbo_pressure_plate_click.wav" id="3_fam11"]
+[ext_resource type="Script" uid="uid://bk4hqkjhki5d8" path="res://Scripts/FS/Environments/Limbo/limbo_pressure_plate_audio.gd" id="4_r61cy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cauxa"]
+size = Vector2(96, 18)
+
+[node name="PressurePlate" type="Area2D" unique_id=1191275682]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_uhlm2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=296695519]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_cauxa")
+
+[node name="PlateVisual" type="Sprite2D" parent="." unique_id=154261032]
+texture_filter = 1
+position = Vector2(-54, -9)
+scale = Vector2(3, 3)
+texture = ExtResource("2_lj1o3")
+centered = false
+hframes = 2
+
+[node name="PlateSound" type="AudioStreamPlayer2D" parent="." unique_id=1901344694]
+position = Vector2(0, -9)
+stream = ExtResource("3_fam11")
+max_distance = 1000.0
+bus = &"SFX"
+script = ExtResource("4_r61cy")

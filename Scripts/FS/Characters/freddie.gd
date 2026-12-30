@@ -32,6 +32,7 @@ func _physics_process(delta: float) -> void:
 	handle_jump()
 	
 	move_and_slide()
+	push_blocks(delta)
 	update_animation()
 
 
@@ -60,6 +61,22 @@ func handle_movement(delta: float) -> void:
 func handle_jump() -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
+
+
+func push_blocks(delta: float) -> void:
+	var direction := Input.get_axis("move_left", "move_right")
+	
+	if is_zero_approx(direction):
+		return
+	
+	for i in get_slide_collision_count():
+		var collision := get_slide_collision(i)
+		var collider := collision.get_collider()
+	
+		if collider is PushableBlock:
+			if collision.get_normal().x * direction < -0.7:
+				collider.push(direction, delta)
+				break
 
 #endregion
 
@@ -102,5 +119,17 @@ func update_animation() -> void:
 	
 	if animated_sprite.animation != next_animation or not animated_sprite.is_playing():
 		animated_sprite.play(next_animation)
+
+#endregion
+
+#region Dialogue Control
+
+func set_dialogue_locked(locked: bool) -> void:
+	if locked:
+		velocity = Vector2.ZERO
+		was_airborne = false
+		animated_sprite.play(&"idle")
+	
+	set_physics_process(not locked)
 
 #endregion
