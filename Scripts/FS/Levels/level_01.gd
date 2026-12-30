@@ -5,8 +5,14 @@ extends Node2D
 @export var ending_fade_duration: float = 1.0
 @export var main_menu_scene: PackedScene
 
+@export_group("Debug")
+@export var debug_start_after_first_puzzle: bool = false
+
 @onready var freddie: CharacterBody2D = $Freddie
 @onready var spawn_point: Marker2D = $SpawnPoint
+
+@onready var debug_spawn_point: Marker2D = $DebugSpawnPoint
+
 @onready var demo_end_trigger: Area2D = $DemoEndTrigger
 @onready var fade_overlay: ColorRect = $CinematicUI/FadeOverlay
 @onready var demo_end: Control = $CinematicUI/DemoEnd
@@ -35,13 +41,14 @@ func _ready() -> void:
 	return_button.focus_exited.connect(_on_return_button_focus_exited)
 	
 	await fade_screen(0.0, entrance_fade_duration)
-
+	
 	fade_overlay.hide()
-
+	
 	# Play Freddie's introductory cinematic before
 	# allowing the player to begin exploring LIMBO.
-	await awakening_cinematic.play()
-
+	if not use_debug_spawn():
+		await awakening_cinematic.play()
+	
 	entering_level = false
 	freddie.set_physics_process(true)
 
@@ -55,13 +62,21 @@ func _physics_process(_delta: float) -> void:
 		respawn_player()
 
 
+func use_debug_spawn() -> bool:
+	return OS.is_debug_build() and debug_start_after_first_puzzle
+
+
 func respawn_player() -> void:
 	freddie.velocity = Vector2.ZERO
-	freddie.global_position = spawn_point.global_position
-
+	
+	if use_debug_spawn():
+		freddie.global_position = debug_spawn_point.global_position
+	else:
+		freddie.global_position = spawn_point.global_position
+	
 	# Immediately reposition the camera after respawning.
 	var camera: Camera2D = freddie.get_node_or_null("Camera2D") as Camera2D
-
+	
 	if camera != null:
 		camera.reset_smoothing()
 

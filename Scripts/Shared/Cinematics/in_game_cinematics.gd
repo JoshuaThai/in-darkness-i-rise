@@ -25,6 +25,7 @@ signal cinematic_finished
 
 @onready var dialogue_audio: AudioStreamPlayer = $DialogueAudio
 
+@onready var dialogue_background: Panel = get_node_or_null("Interface/DialogueContainer/DialogueBackground") as Panel
 #endregion
 
 
@@ -56,6 +57,12 @@ enum State {
 }
 
 var state: State = State.CLOSED
+var cinematic_bars_enabled: bool = true
+
+var default_dialogue_top: float
+var default_dialogue_bottom: float
+var default_continue_left: float
+var default_continue_right: float
 
 var top_bar_height: float
 var bottom_bar_height: float
@@ -84,6 +91,14 @@ func _ready() -> void:
 	continue_indicator.hide()
 	dialogue_container.hide()
 	
+	default_dialogue_top = dialogue_container.offset_top
+	default_dialogue_bottom = dialogue_container.offset_bottom
+	
+	default_continue_left = continue_indicator.offset_left
+	default_continue_right = continue_indicator.offset_right
+	
+	set_dialogue_layout(true)
+	
 	# Start with both cinematic bars outside the viewport.
 	set_bar_progress(0.0)
 	interface_root.hide()
@@ -93,17 +108,27 @@ func _ready() -> void:
 
 #region Cinematic Transitions
 
-func begin_cinematic() -> void:
+
+func begin_cinematic(show_bars: bool = true) -> void:
 	if state != State.CLOSED:
 		return
-	
+
 	state = State.TRANSITIONING
-	
+
+	cinematic_bars_enabled = show_bars
+
+	top_bar.visible = show_bars
+	bottom_bar.visible = show_bars
+
+	set_bar_progress(0.0)
+	set_dialogue_layout(show_bars)
+
 	interface_root.show()
 	dialogue_container.hide()
-	
-	await animate_bars(0.0, 1.0)
-	
+
+	if cinematic_bars_enabled:
+		await animate_bars(0.0, 1.0)
+
 	state = State.READY
 	cinematic_started.emit()
 
@@ -121,12 +146,27 @@ func end_cinematic() -> void:
 	speaker_label.text = ""
 	dialogue_label.text = ""
 	
-	await animate_bars(1.0, 0.0)
+	if cinematic_bars_enabled:
+		await animate_bars(1.0, 0.0)
 	
 	interface_root.hide()
 	state = State.CLOSED
 	
 	cinematic_finished.emit()
+
+
+func set_dialogue_layout(show_bars: bool) -> void:
+	var vertical_shift: float = 0.0 if show_bars else 24.0
+	var indicator_shift: float = 0.0 if show_bars else 200.0
+	
+	dialogue_container.offset_top = default_dialogue_top - vertical_shift
+	dialogue_container.offset_bottom = default_dialogue_bottom - vertical_shift
+	
+	continue_indicator.offset_left = default_continue_left - indicator_shift
+	continue_indicator.offset_right = default_continue_right - indicator_shift
+	
+	if dialogue_background != null:
+		dialogue_background.visible = not show_bars
 
 
 func animate_bars(start: float, target: float) -> void:

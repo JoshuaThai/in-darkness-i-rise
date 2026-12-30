@@ -5,18 +5,25 @@
 [ext_resource type="PackedScene" uid="uid://c7ug7n8r1drg1" path="res://Scenes/MainMenu/main_menu.tscn" id="2_6utpm"]
 [ext_resource type="Texture2D" uid="uid://f2orwtorxr0l" path="res://Assets/FS/Environments/DreamWorld/Level01/level_01_background.png" id="2_wu7rq"]
 [ext_resource type="Texture2D" uid="uid://b6w0oy76fj1o4" path="res://Assets/FS/Environments/DreamWorld/Level01/level_01_terrain.png" id="3_0oxyg"]
+[ext_resource type="Texture2D" uid="uid://c0asecl3ucd6t" path="res://Assets/FS/Environments/DreamWorld/Limbo/floor.png" id="5_0jjlf"]
 [ext_resource type="FontFile" uid="uid://c3wboowdmxjqi" path="res://Assets/Shared/Fonts/EBGaramond-Medium.ttf" id="5_wwn2u"]
 [ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="6_ubunq"]
+[ext_resource type="PackedScene" uid="uid://cq3m2buoqt5hl" path="res://Scenes/FS/Environments/DreamWorld/Limbo/limbo_floor_section.tscn" id="6_w620w"]
 [ext_resource type="PackedScene" uid="uid://d2mr3uxu3g7kk" path="res://Scenes/Shared/Environment/atmospheric_dust.tscn" id="8_egvkh"]
 [ext_resource type="PackedScene" uid="uid://dsmtm1j1ufr0a" path="res://Scenes/Shared/Cinematics/in_game_cinematics.tscn" id="9_l35hu"]
 [ext_resource type="Script" uid="uid://tm8b4qbc8lul" path="res://Scripts/FS/Cinematics/awakening_cinematic.gd.gd" id="10_qliwr"]
 [ext_resource type="AudioStream" uid="uid://k53pf7uth21i" path="res://Scripts/FS/Audio/Dialogue/freddie_dialogue_beep.wav" id="11_md3un"]
+[ext_resource type="PackedScene" uid="uid://q1xjg8k1plou" path="res://Scenes/FS/Environments/DreamWorld/Limbo/limbo_environment.tscn" id="12_7urai"]
+[ext_resource type="PackedScene" uid="uid://bsfyt43vcmal4" path="res://Scenes/FS/Environments/DreamWorld/Limbo/limbo_ruined_gate.tscn" id="15_3mq8b"]
+[ext_resource type="PackedScene" uid="uid://j10ka05inorq" path="res://Scenes/FS/Environments/DreamWorld/Limbo/limbo_pressure_plate.tscn" id="16_mpq54"]
+[ext_resource type="PackedScene" uid="uid://6keee14y14dg" path="res://Scenes/FS/Environments/DreamWorld/Limbo/limbo_pushable_stone.tscn" id="17_ir7e2"]
+[ext_resource type="Script" uid="uid://b3xyaiok8q8b6" path="res://Scripts/FS/Cinematics/first_puzzle_dialogue.gd" id="18_b4g0r"]
+[ext_resource type="PackedScene" uid="uid://d1rj2j16ncmgq" path="res://Scenes/FS/Enemies/common_shadower.tscn" id="19_6rv1b"]
+[ext_resource type="PackedScene" uid="uid://d2kgb6ngjwvoe" path="res://Scenes/Shared/Combat/battle_controller.tscn" id="20_3sqvo"]
+[ext_resource type="PackedScene" uid="uid://cf1nledqj88ke" path="res://Scenes/Shared/Combat/battle_screen.tscn" id="21_552pp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7l50s"]
 size = Vector2(760, 230)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_84g2k"]
-size = Vector2(1040, 290)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0oxyg"]
 size = Vector2(60, 2400)
@@ -34,18 +41,24 @@ size = Vector2(160, 700)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l35hu"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ir7e2"]
+size = Vector2(180, 400)
+
 [node name="Level01" type="Node2D" unique_id=1307703301]
 texture_filter = 1
 script = ExtResource("1_84g2k")
 main_menu_scene = ExtResource("2_6utpm")
+debug_start_after_first_puzzle = true
 
 [node name="Background" type="Sprite2D" parent="." unique_id=138592641]
+visible = false
 z_index = -10
 scale = Vector2(3, 3)
 texture = ExtResource("2_wu7rq")
 centered = false
 
 [node name="TerrainArtwork" type="Sprite2D" parent="." unique_id=484937956]
+visible = false
 z_index = -1
 scale = Vector2(3, 3)
 texture = ExtResource("3_0oxyg")
@@ -60,29 +73,44 @@ position = Vector2(380, 965)
 shape = SubResource("RectangleShape2D_7l50s")
 
 [node name="ColorRect" type="ColorRect" parent="Terrain/Ground01" unique_id=1943950992]
+z_index = -2
 offset_left = -380.0
 offset_top = -115.0
 offset_right = 380.0
 offset_bottom = 115.0
 mouse_filter = 2
-color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+color = Color(0.09803922, 0.09803922, 0.09803922, 1)
 
-[node name="Ground02" type="StaticBody2D" parent="Terrain" unique_id=567369410]
-position = Vector2(1400, 935)
+[node name="FloorTexture" type="Sprite2D" parent="Terrain/Ground01" unique_id=569637341]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-380, -187)
+scale = Vector2(3, 3)
+texture = ExtResource("5_0jjlf")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 254, 64)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/Ground02" unique_id=385616895]
-shape = SubResource("RectangleShape2D_84g2k")
+[node name="Ground02" parent="Terrain" unique_id=19400452 instance=ExtResource("6_w620w")]
+position = Vector2(880, 790)
+section_width = 1820
+section_depth = 290
 
-[node name="ColorRect" type="ColorRect" parent="Terrain/Ground02" unique_id=1971888552]
-offset_left = -520.0
-offset_top = -145.0
-offset_right = 520.0
-offset_bottom = 145.0
-mouse_filter = 2
-color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+[node name="Passage02" parent="Terrain" unique_id=1230111108 instance=ExtResource("6_w620w")]
+position = Vector2(2700, 850)
+section_width = 753
+
+[node name="Passage03" parent="Terrain" unique_id=1955030614 instance=ExtResource("6_w620w")]
+position = Vector2(3528, 790)
+section_width = 1233
+section_depth = 290
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1379884650]
 position = Vector2(300, 850)
+
+[node name="DebugSpawnPoint" type="Marker2D" parent="." unique_id=1321207874]
+position = Vector2(2475, 790)
 
 [node name="Freddie" parent="." unique_id=1295068014 instance=ExtResource("1_7l50s")]
 position = Vector2(300, 850)
@@ -93,7 +121,7 @@ zoom = Vector2(1.5, 1.5)
 process_callback = 0
 limit_left = 0
 limit_top = 0
-limit_right = 1920
+limit_right = 4800
 limit_bottom = 1080
 position_smoothing_enabled = true
 
@@ -104,21 +132,25 @@ position = Vector2(-30, 540)
 shape = SubResource("RectangleShape2D_0oxyg")
 
 [node name="RightWall" type="StaticBody2D" parent="." unique_id=53498189]
-position = Vector2(1950, 540)
+position = Vector2(4830, 540)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1891887657]
 shape = SubResource("RectangleShape2D_0oxyg")
 
 [node name="DemoEndTrigger" type="Area2D" parent="." unique_id=1182239153]
+visible = false
 position = Vector2(1800, 500)
+monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DemoEndTrigger" unique_id=970491087]
 position = Vector2(343, 49)
 shape = SubResource("RectangleShape2D_wwn2u")
+disabled = true
 
 [node name="CinematicUI" type="CanvasLayer" parent="." unique_id=586397018]
 layer = 10
+visible = false
 
 [node name="FadeOverlay" type="ColorRect" parent="CinematicUI" unique_id=976095177]
 visible = false
@@ -229,8 +261,56 @@ vertical_alignment = 1
 [node name="AtmosphericDust" parent="." unique_id=2062471493 instance=ExtResource("8_egvkh")]
 position = Vector2(960, 270)
 
+[node name="AtmosphericDust2" parent="." unique_id=1072038692 instance=ExtResource("8_egvkh")]
+position = Vector2(2880, 270)
+
+[node name="AtmosphericDust3" parent="." unique_id=368578990 instance=ExtResource("8_egvkh")]
+position = Vector2(4800, 270)
+
 [node name="InGameCinematics" parent="." unique_id=1924671678 instance=ExtResource("9_l35hu")]
 
 [node name="AwakeningCinematic" type="Node" parent="." unique_id=894581297]
 script = ExtResource("10_qliwr")
 voice_sound = ExtResource("11_md3un")
+
+[node name="LimboEnvironment" parent="." unique_id=129812118 instance=ExtResource("12_7urai")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1217133005]
+
+[node name="EnvironmentalPuzzles" type="Node2D" parent="." unique_id=1229416678]
+
+[node name="RuinedGate" parent="EnvironmentalPuzzles" unique_id=1395928524 instance=ExtResource("15_3mq8b")]
+position = Vector2(2250, 790)
+
+[node name="PressurePlate" parent="EnvironmentalPuzzles" unique_id=1191275682 node_paths=PackedStringArray("gate") instance=ExtResource("16_mpq54")]
+position = Vector2(1920, 790)
+gate = NodePath("../RuinedGate")
+
+[node name="PushableStone" parent="EnvironmentalPuzzles" unique_id=128907165 instance=ExtResource("17_ir7e2")]
+position = Vector2(1560, 790)
+push_speed = 500.0
+
+[node name="FirstPuzzleDialogue" type="Node2D" parent="EnvironmentalPuzzles" unique_id=793718756]
+script = ExtResource("18_b4g0r")
+voice_sound = ExtResource("11_md3un")
+
+[node name="ApproachTrigger" type="Area2D" parent="EnvironmentalPuzzles/FirstPuzzleDialogue" unique_id=1134501566]
+position = Vector2(1400, 590)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnvironmentalPuzzles/FirstPuzzleDialogue/ApproachTrigger" unique_id=489288854]
+shape = SubResource("RectangleShape2D_ir7e2")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1532801244]
+
+[node name="CommonShadower" parent="Enemies" unique_id=1108734337 instance=ExtResource("19_6rv1b")]
+position = Vector2(3100, 850)
+
+[node name="BattleController" parent="." unique_id=375241722 node_paths=PackedStringArray("enemies_root", "live_background_root", "exploration_visuals_to_hide", "animated_background_extras") instance=ExtResource("20_3sqvo")]
+enemies_root = NodePath("../Enemies")
+battle_screen_scene = ExtResource("21_552pp")
+live_background_root = NodePath("../LimboEnvironment")
+exploration_visuals_to_hide = [NodePath("../Terrain"), NodePath("../TerrainArtwork"), NodePath("../EnvironmentalPuzzles"), NodePath("../Background")]
+animated_background_extras = [NodePath("../AtmosphericDust"), NodePath("../AtmosphericDust2"), NodePath("../AtmosphericDust3")]
+battle_floor_texture = ExtResource("5_0jjlf")

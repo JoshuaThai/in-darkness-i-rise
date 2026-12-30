@@ -5,6 +5,18 @@
 [ext_resource type="FontFile" uid="uid://cdouk7at2ac4o" path="res://Assets/Shared/Fonts/EBGaramond-Regular.ttf" id="2_j67lj"]
 [ext_resource type="FontFile" uid="uid://dvd1ysm0fq7yg" path="res://Assets/Shared/Fonts/EBGaramond-Italic.ttf" id="3_aejup"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aejup"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3254902, 0.3254902, 0.3254902, 0.8509804)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j67lj"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aejup"]
@@ -58,6 +70,18 @@ offset_top = -180.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
+
+[node name="DialogueBackground" type="Panel" parent="Interface/DialogueContainer" unique_id=1353463162]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_right = -200.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aejup")
 
 [node name="SpeakerLabel" type="Label" parent="Interface/DialogueContainer" unique_id=1284536742]
 layout_mode = 1

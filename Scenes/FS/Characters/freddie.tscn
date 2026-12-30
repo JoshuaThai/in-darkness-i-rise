@@ -282,7 +282,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mlik1"]
 size = Vector2(54, 168)
 
-[node name="Freddie" type="CharacterBody2D" unique_id=1295068014]
+[node name="Freddie" type="CharacterBody2D" unique_id=1295068014 groups=["player"]]
 texture_filter = 1
 script = ExtResource("1_ijt12")
 

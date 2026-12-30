@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cq3m2buoqt5hl"]
+
+[ext_resource type="Script" uid="uid://bdyugev18rc76" path="res://Scripts/FS/Environments/Limbo/limbo_floor_section.gd" id="1_efki5"]
+[ext_resource type="Texture2D" uid="uid://c0asecl3ucd6t" path="res://Assets/FS/Environments/DreamWorld/Limbo/floor.png" id="1_peb63"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efki5"]
+size = Vector2(480, 230)
+
+[node name="LimboFloorSection" type="StaticBody2D" unique_id=19400452]
+script = ExtResource("1_efki5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=668322324]
+position = Vector2(240, 115)
+shape = SubResource("RectangleShape2D_efki5")
+
+[node name="GroundFill" type="ColorRect" parent="." unique_id=1262675991]
+z_index = -2
+offset_right = 480.0
+offset_bottom = 230.0
+mouse_filter = 2
+color = Color(0.09803922, 0.09803922, 0.09803922, 1)
+
+[node name="FloorTexture" type="Sprite2D" parent="." unique_id=1744844849]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(0, -72)
+scale = Vector2(3, 3)
+texture = ExtResource("1_peb63")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 64)

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://d2kgb6ngjwvoe"]
+
+[ext_resource type="Script" uid="uid://od6grld6b10h" path="res://Scripts/Shared/Combat/battle_controller.gd" id="1_controller"]
+
+[node name="BattleController" type="CanvasLayer" unique_id=375241722]
+process_mode = 3
+layer = 100
+script = ExtResource("1_controller")
+
+[node name="Interface" type="Control" parent="." unique_id=59605474]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FadeOverlay" type="ColorRect" parent="Interface" unique_id=1211205253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.015, 0.015, 0.015, 1)
+
+[node name="TestScreen" type="CenterContainer" parent="Interface" unique_id=928990659]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Interface/TestScreen" unique_id=667324181]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Title" type="Label" parent="Interface/TestScreen/Content" unique_id=1170106657]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.72, 0.72, 1)
+theme_override_font_sizes/font_size = 24
+text = "Encounter test"
+horizontal_alignment = 1
+
+[node name="EnemyLabel" type="Label" parent="Interface/TestScreen/Content" unique_id=281236503]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.94, 0.94, 1)
+theme_override_font_sizes/font_size = 48
+text = "Common Shadower"
+horizontal_alignment = 1
+
+[node name="InitiativeLabel" type="Label" parent="Interface/TestScreen/Content" unique_id=1092743337]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 32
+text = "Enemy attacks first"
+horizontal_alignment = 1
+
+[node name="ReturnButton" type="Button" parent="Interface/TestScreen/Content" unique_id=369829662]
+custom_minimum_size = Vector2(440, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Return to exploration"
