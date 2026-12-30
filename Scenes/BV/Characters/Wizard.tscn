@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://0kbamirrhig3"]
+
+[ext_resource type="Texture2D" uid="uid://fmvthmjfkx1d" path="res://Assets/BV/Characters/Wizard character.png" id="1_04fbs"]
+[ext_resource type="Script" uid="uid://tlqbmu8tt21p" path="res://Scenes/BV/Characters/wizard.gd" id="1_dxmbx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dxmbx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_04fbs")
+}],
+"loop": true,
+"name": &"Wizard default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dxmbx"]
+size = Vector2(110, 144)
+
+[node name="Wizard" type="CharacterBody2D" unique_id=1038449071]
+script = ExtResource("1_dxmbx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=107965266]
+position = Vector2(-142.5, -259.5)
+scale = Vector2(2.796875, 2.609375)
+sprite_frames = SubResource("SpriteFrames_dxmbx")
+animation = &"Wizard default"
+
+[node name="chat_detection" type="Area2D" parent="." unique_id=1906765943]
+position = Vector2(-138, -248.875)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chat_detection" unique_id=812012541]
+position = Vector2(0, -0.125)
+shape = SubResource("RectangleShape2D_dxmbx")
+debug_color = Color(0.94405437, 0.21110302, 0.28984433, 0.41960785)
+
+[connection signal="body_entered" from="chat_detection" to="." method="_on_chat_detection_body_entered"]
+[connection signal="body_exited" from="chat_detection" to="." method="_on_chat_detection_body_exited"]

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c2kb6mkwccpsm"]
+
+[node name="DialogueUI" type="Control" unique_id=1986782207]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=585733616]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
