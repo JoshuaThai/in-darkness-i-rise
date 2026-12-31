@@ -12,6 +12,7 @@ extends Node2D
 @onready var demo_end: Control = $CinematicUI/DemoEnd
 @onready var return_button: Button = $CinematicUI/DemoEnd/Content/ReturnButton
 @onready var awakening_cinematic: AwakeningCinematic = $AwakeningCinematic
+@onready var dialogue: InGameCinematics = $InGameCinematics
 
 var entering_level: bool = true
 var demo_finished: bool = false

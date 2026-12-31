@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://fmvthmjfkx1d" path="res://Assets/BV/Characters/Wizard character.png" id="1_04fbs"]
 [ext_resource type="Script" uid="uid://tlqbmu8tt21p" path="res://Scenes/BV/Characters/wizard.gd" id="1_dxmbx"]
+[ext_resource type="PackedScene" uid="uid://dsmtm1j1ufr0a" path="res://Scenes/Shared/Cinematics/in_game_cinematics.tscn" id="3_3ry33"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dxmbx"]
 animations = [{
@@ -33,6 +34,8 @@ position = Vector2(-138, -248.875)
 position = Vector2(0, -0.125)
 shape = SubResource("RectangleShape2D_dxmbx")
 debug_color = Color(0.94405437, 0.21110302, 0.28984433, 0.41960785)
+
+[node name="InGameCinematics" parent="." unique_id=1924671678 instance=ExtResource("3_3ry33")]
 
 [connection signal="body_entered" from="chat_detection" to="." method="_on_chat_detection_body_entered"]
 [connection signal="body_exited" from="chat_detection" to="." method="_on_chat_detection_body_exited"]
