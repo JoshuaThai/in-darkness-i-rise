@@ -1,6 +1,9 @@
 extends CharacterBody2D
 
-@onready var dialogue = $Cinematics
+# Feedback: 
+# You need to refer to the exact node name for this variable
+# to work
+@onready var dialogue = $InGameCinematics
 
 const SPEED =  0
 
@@ -31,8 +34,15 @@ func _on_chat_detection_body_exited(body: Node2D) -> void:
 		player = body
 		player_in_chat_zone = false
 func play_dialogue() -> void:
-	await dialogue.begin_cinematic(false)
+#	Feedback: Pay attention to the method you call.
+# Do not pass values to parameters that don't exist
+	#await dialogue.begin_cinematic(false)
+	await dialogue.begin_cinematic()
 	
-	await dialogue.play_line("This is a test")
-	await dialogue.play_line("I am testing")
+# Feedback: Same advice as above. Also make sure to pass values
+# to all required parameters.
+	#await dialogue.play_line("This is a test")
+	#await dialogue.play_line("I am testing")
+	await dialogue.play_line("Wizard", "This is a test")
+	await dialogue.play_line("Wizard", "I am testing")
 	await dialogue.end_cinematic()
