@@ -15,10 +15,14 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ry33"]
+size = Vector2(38.97207, 55.185635)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dxmbx"]
-size = Vector2(110, 144)
+size = Vector2(167, 165)
 
 [node name="Wizard" type="CharacterBody2D" unique_id=1038449071]
+collision_layer = 4
 script = ExtResource("1_dxmbx")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=107965266]
@@ -27,11 +31,18 @@ scale = Vector2(2.796875, 2.609375)
 sprite_frames = SubResource("SpriteFrames_dxmbx")
 animation = &"Wizard default"
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2142534623]
+position = Vector2(-137.5, -248)
+scale = Vector2(2.796875, 2.609375)
+shape = SubResource("RectangleShape2D_3ry33")
+
 [node name="chat_detection" type="Area2D" parent="." unique_id=1906765943]
 position = Vector2(-138, -248.875)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="chat_detection" unique_id=812012541]
-position = Vector2(0, -0.125)
+light_mask = 0
+visibility_layer = 2
+position = Vector2(0.5, -7.625)
 shape = SubResource("RectangleShape2D_dxmbx")
 debug_color = Color(0.94405437, 0.21110302, 0.28984433, 0.41960785)
 

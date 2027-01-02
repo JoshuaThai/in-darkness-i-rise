@@ -17,9 +17,11 @@ func _ready() -> void:
 	
 func _process(delta):
 	$AnimatedSprite2D.play("Wizard default")
-	
 	if Input.is_action_just_pressed("interact"):
-		play_dialogue()
+		if player_in_chat_zone and not is_interacting:
+			is_interacting = true
+			await play_dialogue()
+			is_interacting = false
 			
 	
 

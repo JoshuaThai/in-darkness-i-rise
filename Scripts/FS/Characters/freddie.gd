@@ -102,5 +102,6 @@ func update_animation() -> void:
 	
 	if animated_sprite.animation != next_animation or not animated_sprite.is_playing():
 		animated_sprite.play(next_animation)
-
+func player():
+	pass
 #endregion
